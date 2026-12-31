@@ -1,6 +1,6 @@
 import base64
 from ctx import *
-NM=dict(MAHAPAKH='mahapakh',MERKHA='merkha',DARGA='darga',ETNACHTA='etnachta',TIPEHA='tipeha',MUNAH='munah',ZAQEF_QATAN='zaqef qatan'); SG=dict(MAHAPAKH='\u05a4',MERKHA='\u05a5',DARGA='\u05a7',ETNACHTA='\u0591',TIPEHA='\u0596',MUNAH='\u05a3',ZAQEF_QATAN='\u0594')
+NM=dict(MAHAPAKH='mahapakh',MERKHA='merkha',DARGA='darga',ETNACHTA='etnaḥta',TIPEHA='ṭippeḥa',MUNAH='munaḥ',ZAQEF_QATAN='zaqef qaṭan'); SG=dict(MAHAPAKH='\u05a4',MERKHA='\u05a5',DARGA='\u05a7',ETNACHTA='\u0591',TIPEHA='\u0596',MUNAH='\u05a3',ZAQEF_QATAN='\u0594')
 Z=3; pad=12; up=36; dn=44
 import cutp,pickle as pk
 RD=pk.load(open('read.pkl','rb'))

@@ -38,7 +38,7 @@ export async function POST(_: Request, ctx: { params: Promise<{ verseId: string 
           reasons: Array.isArray((mark as any).reasons) ? (mark as any).reasons.map(String) : ["consensus-apply"],
         },
       },
-      "Applied OCR taam consensus",
+      "Applied OCR ṭaʻam consensus",
       username,
       { sourceType: "import", sourceWitnessId: "consensus" },
     );

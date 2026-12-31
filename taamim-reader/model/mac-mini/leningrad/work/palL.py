@@ -1,4 +1,4 @@
-# locate each column in the whole Torah + Targum text and give each line a letter range -> rg.pkl
+# locate each column in the whole Tora + Targum text and give each line a letter range -> rg.pkl
 import pickle,sys,os,re,numpy as np,json,io,contextlib
 PRE=os.environ.get('LPRE','preL')
 from collections import defaultdict,Counter

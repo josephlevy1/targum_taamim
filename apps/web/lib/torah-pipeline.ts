@@ -273,7 +273,7 @@ async function fetchSefariaHebrew(book: TorahBookName, chapter: number): Promise
   const heVersions = data.versions.filter((v) => v.language === "he");
   const withTaamim = heVersions.find((v) => v.text?.[0] && /[\u0591-\u05AF]/.test(v.text[0]));
   if (!withTaamim) {
-    throw new Error(`No Hebrew version with taamim found on Sefaria for ${sBook} ${chapter}`);
+    throw new Error(`No Hebrew version with ṭeʻamim found on Sefaria for ${sBook} ${chapter}`);
   }
   return withTaamim.text.map((text, idx) => ({
     verse: idx + 1,
@@ -283,7 +283,7 @@ async function fetchSefariaHebrew(book: TorahBookName, chapter: number): Promise
 
 function ensureTorahBook(name: string): TorahBookName {
   if (!BOOK_CODE_BY_NAME.has(name as TorahBookName)) {
-    throw new Error(`Unsupported Torah book: ${name}`);
+    throw new Error(`Unsupported Tora book: ${name}`);
   }
   return name as TorahBookName;
 }

@@ -1,5 +1,5 @@
 import numpy as np,glob,cv2,sys
-C={8:'mahapakh',9:'revia',10:'tevir',11:'darga'}; rng=np.random.default_rng(1)
+C={8:'mahapakh',9:'reḇiyaʻ',10:'teḇir',11:'darga'}; rng=np.random.default_rng(1)
 def ld(d,k=1):
     z=[np.load(x) for x in sorted(glob.glob(d+'/*.npz'))[::k]]; return np.concatenate([q['X'] for q in z]),np.concatenate([q['y'] for q in z]),np.concatenate([q['lp'] for q in z])
 rows=[]

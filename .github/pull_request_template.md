@@ -37,7 +37,7 @@
 
 ## Review Checklist (Required)
 - [ ] Acceptance criteria matched to evidence.
-- [ ] No regressions to ta'amim flow.
+- [ ] No regressions to ṭeʻamim flow.
 - [ ] Raw vs normalized text separation preserved.
 - [ ] Selection/cascade reason codes persisted where applicable.
 - [ ] Performance impact reviewed.

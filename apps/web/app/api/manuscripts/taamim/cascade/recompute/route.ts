@@ -23,7 +23,7 @@ export async function POST(request: Request) {
     repo.updateTaamAlignmentJobStatus(job.id, "completed");
     return NextResponse.json({ ok: true, jobId: job.id, results });
   } catch (error) {
-    repo.updateTaamAlignmentJobStatus(job.id, "failed", error instanceof Error ? error.message : "taam cascade failed");
-    return NextResponse.json({ error: error instanceof Error ? error.message : "Taam cascade failed." }, { status: 400 });
+    repo.updateTaamAlignmentJobStatus(job.id, "failed", error instanceof Error ? error.message : "ṭaʻam cascade failed");
+    return NextResponse.json({ error: error instanceof Error ? error.message : "Ṭaʻam cascade failed." }, { status: 400 });
   }
 }

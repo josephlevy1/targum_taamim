@@ -7,7 +7,7 @@ Status date: 2026-02-20
 - [x] Require 2 reviewer approvals before merge
 - [x] Every PR must include: linked issue, acceptance checklist, migration/data notes, test evidence
 - [x] Once PR is accepted and merged, delete both remote and local branch refs for that PR
-- [x] Keep existing ta'amim flows backward-compatible
+- [x] Keep existing ṭeʻamim flows backward-compatible
 - [x] Apply source validation in strict order from `book_sources/book_list.csv` (P1 -> P12)
 
 ## Source Priority Gate (Hard Requirement)
@@ -96,14 +96,14 @@ Status date: 2026-02-20
 - [x] Define scale-up batch plan and failure handling runbook
 - [x] Add weekly reporting for throughput, queue size, and unresolved blockers
 
-## TODO 9: Ta'amim Patch Source Attribution
-- [x] Ensure every ta'amim mutation writes source attribution into patch history
+## TODO 9: Ṭeʻamim Patch Source Attribution
+- [x] Ensure every ṭeʻamim mutation writes source attribution into patch history
 - [x] Required patch metadata: `source_type` (manual/import/automation), `source_witness_id` (if applicable), actor, timestamp, reason/note
-- [x] Backfill/migration strategy for existing ta'amim patches with missing source metadata
+- [x] Backfill/migration strategy for existing ṭeʻamim patches with missing source metadata
 - [x] Surface source attribution in patch history UI/API responses
 - [x] Tests:
-- [x] Unit: ta'amim patch creation includes required source fields
-- [x] Integration: ta'amim edit flows persist and return source attribution consistently
+- [x] Unit: ṭeʻamim patch creation includes required source fields
+- [x] Integration: ṭeʻamim edit flows persist and return source attribution consistently
 
 ## PR/Test Sequence (Recommended)
 - [x] PR-A: TODO 1 + TODO 3 (artifact correctness foundation)
@@ -113,7 +113,7 @@ Status date: 2026-02-20
 - [x] PR-E: TODO 6 (automation quality)
 - [x] PR-F: TODO 7 (process gate hardening)
 - [x] PR-G: TODO 8 (operations handoff docs + runbooks)
-- [x] PR-H: TODO 9 (ta'amim source attribution in patch history)
+- [x] PR-H: TODO 9 (ṭeʻamim source attribution in patch history)
 
 ## Global Exit Criteria
 - [x] Deterministic exports remain byte-stable across repeated runs
@@ -125,12 +125,12 @@ Status date: 2026-02-20
 ## Open Items (Remaining)
 - [x] Run and document the initial real 10-20 page calibration pass with actual manuscript assets (implemented from local `/book_sources` PDFs).
 
-## TODO 10: Snippet Remap + Ta'am Alignment + Monitoring
+## TODO 10: Snippet Remap + Ṭaʻam Alignment + Monitoring
 - [x] Add OCR snippet-based region remap API with conservative auto-assign + review fallback
 - [x] Add remap metadata persistence on regions (`method`, `confidence`, `candidates`, `review_required`)
 - [x] Add split/confidence/cascade backfill helper for remapped regions
-- [x] Add witness ta'am alignment persistence + consensus persistence tables
-- [x] Add ta'am alignment/cascade/apply APIs
+- [x] Add witness ṭaʻam alignment persistence + consensus persistence tables
+- [x] Add ṭaʻam alignment/cascade/apply APIs
 - [x] Add manuscripts monitoring APIs (`summary`, `jobs`, `system`)
 - [x] Add `/manuscripts/monitoring` page with auto-refresh controls and alert cards
 - [x] Add M1 Mac Mini (8GB) runtime tuning defaults (batch size and throttling telemetry)

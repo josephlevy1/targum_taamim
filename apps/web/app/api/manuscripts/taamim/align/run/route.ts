@@ -29,7 +29,7 @@ export async function POST(request: Request) {
     repo.updateTaamAlignmentJobStatus(job.id, "completed");
     return NextResponse.json({ ok: true, jobId: job.id, results });
   } catch (error) {
-    repo.updateTaamAlignmentJobStatus(job.id, "failed", error instanceof Error ? error.message : "taam alignment failed");
-    return NextResponse.json({ error: error instanceof Error ? error.message : "Taam alignment failed." }, { status: 400 });
+    repo.updateTaamAlignmentJobStatus(job.id, "failed", error instanceof Error ? error.message : "ṭaʻam alignment failed");
+    return NextResponse.json({ error: error instanceof Error ? error.message : "Ṭaʻam alignment failed." }, { status: 400 });
   }
 }

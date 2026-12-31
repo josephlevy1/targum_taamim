@@ -1,10 +1,10 @@
-# Reading ta'amim from manuscripts
+# Reading ṭeʻamim from manuscripts
 
-**Start here.** This folder holds the new part of Taam.im: a site where people mark the ta'amim they see on Aramaic words, and a model that learns to read them from manuscript photos. The rest of the repo is the original editor.
+**Start here.** This folder holds the new part of Taam.im: a site where people mark the ṭeʻamim they see on Aramaic words, and a model that learns to read them from manuscript photos. The rest of the repo is the original editor.
 
 ## The goal
 
-Targum Onkelos (the Aramaic Torah translation) was sung with ta'amim, but few manuscripts write them and no complete, checked text of them is available in the project. Taam.im began as an editor that *guesses* the Aramaic marks by copying them over from the Hebrew verse. The new direction is to *read* the marks from old manuscripts that contain them, with people who know ta'amim checking the results. Joseph owns the project and makes its decisions.
+Targum Onqelos (the Aramaic Tora translation) was sung with ṭeʻamim, but few manuscripts write them and no complete, checked text of them is available in the project. Taam.im began as an editor that *guesses* the Aramaic marks by copying them over from the Hebrew verse. The new direction is to *read* the marks from old manuscripts that contain them, with people who know ṭeʻamim checking the results. Joseph owns the project and makes its decisions.
 
 ## Where things stand (evening of December 31, 2026)
 
@@ -18,10 +18,10 @@ Targum Onkelos (the Aramaic Torah translation) was sung with ta'amim, but few ma
 
 ## How the reading works
 
-General text recognition (OCR) ignores ta'amim, so this is a pipeline of small steps:
+General text recognition (OCR) ignores ṭeʻamim, so this is a pipeline of small steps:
 
 1. **Find the lines.** Clean the page photo, find the text columns, straighten them and find each line.
-2. **Find the place in the Torah.** Tesseract reads the Hebrew letters roughly. That rough text is matched against the known Hebrew and Onkelos text, so each line gets its exact verse and letters.
+2. **Find the place in the Tora.** Tesseract reads the Hebrew letters roughly. That rough text is matched against the known Hebrew and Onqelos text, so each line gets its exact verse and letters.
 3. **Cut the line into letters.** A small letter network and typical letter widths decide where each known letter sits.
 4. **Label for free.** In the *Hebrew* verses, the marks are already known from the Westminster Leningrad Codex text. Each cut letter gets that mark as its label, so nobody labels by hand.
 5. **Train a small image classifier.** It sees a 68 by 70 pixel window around one letter and picks one of 22 classes: no mark, a mark, or "other". Halfway through, it drops labels it firmly contradicts, since the scribe may differ from the printed text.
@@ -43,7 +43,7 @@ Share of Hebrew words with every mark exactly right, on 1,401 words from 16 page
 
 - Each figure is a single run, so a gap of about one point can be chance.
 - On the 70% of words the wider network is surest about, it is right 99.1% of the time.
-- Weakest common mark: revia, 84% found. Most others are at 94% or better.
+- Weakest common mark: reḇiyaʻ, 84% found. Most others are at 94% or better.
 - Merkha, meteg and silluq are one class for the model, because they are the same stroke.
 - The wider network got 94.4% when trained on Vat.ebr.448 alone, and also with Leningrad Codex pages added. Those gaps are within chance, so more manuscripts haven't clearly helped yet. The bigger network did help.
 - Averaging four wide models got 94.8%, also within chance of 94.6%. The simple choice is the single model, `mwide`.
@@ -70,7 +70,7 @@ Joseph's experts:
 Counted in Vat.ebr.448 from the model's readings, **not checked by an expert**:
 
 - Hebrew and Aramaic words that look alike carry the same mark in 95% of 1,682 clear pairs. In about 1 in 5 of those, it is on a different letter.
-- מן קדם יי (38 places): מן never has a mark. In 19 it is joined as מן־קדם־יי, קדם has no mark, and יי takes the Hebrew mark. Otherwise קדם has its own mark, usually munah.
+- מן קדם יי (38 places): מן never has a mark. In 19 it is joined as מן־קדם־יי, קדם has no mark, and יי takes the Hebrew mark. Otherwise קדם has its own mark, usually munaḥ.
 - Where Hebrew ויאמר has mahapakh, ואמר has merkha before ליה or לה (9 of 9), and mahapakh before longer words (33 of 33).
 - Where one Hebrew word becomes two, the second takes the Hebrew mark in 21 of 23 cases.
 
@@ -82,30 +82,30 @@ Counted in Vat.ebr.448 from the model's readings, **not checked by an expert**:
 
 | In code and data | Name to show people |
 | --- | --- |
-| `TIPEHA` | Tarha |
-| `MERKHA` | Ma'arikh |
+| `TIPEHA` | Ṭarḥa |
+| `MERKHA` | Maʼarikh |
 | `METEG` | Meteg or silluq |
 | `MUNAH` | Shofar holekh |
-| `ETNACHTA` | Atnah |
-| `ZAQEF_QATAN` | Zaqef qaton |
+| `ETNACHTA` | Atnaḥ |
+| `ZAQEF_QATAN` | Zaqef qaṭon |
 | **`PASHTA`** | **Qadma** |
 | **`QADMA`** | **Azla** |
 | **`QADMA_AZLA`** | **Qadma or azla** (one button on the site, not told apart) |
 | `MAHAPAKH` | Shofar mehuppakh |
-| `REVIA` | Rabiya |
-| `TEVIR` | Tebir |
+| `REVIA` | Raḇiyaʻ |
+| `TEVIR` | Teḇir |
 | `DARGA` | Darga |
 | `GERESH` | Gerish |
 | `GERSHAYIM` | Shene gerishin |
 | `ZAQEF_GADOL` | Zaqef gadol |
-| `YETIV` | Yetib |
+| `YETIV` | Yetiḇ |
 | `TELISHA_QETANA` | Talsa (Up) |
 | `TELISHA_GEDOLA` | Talsa (Down) |
-| `SEGOL` | Segholta |
+| `SEGOL` | Segolta |
 | `ZARQA` | Zarqa |
 | `PAZER` | Pazer gadol |
 | `SHALSHELET` | Shalshelet |
-| `MERKHA_KEFULA` | Tere ta'me |
+| `MERKHA_KEFULA` | Tere ṭaʻme |
 | `QARNEY_PARA` | Qarne phara |
 
 In the review data, `MERKHA` means "merkha, meteg or silluq, not told apart", and `MERKHA_ONLY` is merkha itself.
@@ -160,10 +160,10 @@ It opens at http://localhost:3000. The database is not in Git, so it starts empt
 - **All `.py` files in one working folder:** copy `lisbon-1491`, then `vatican-448-first-pages`, then `vatican-448-whole`, then the two `.pt` files and the `.json` and `.pkl` files.
 - **Page photos**, saved as `/tmp/taam/vat/pg/<image number>.jpg` at full size. The [Vat.ebr.448 list of images](https://digi.vatlib.it/iiif/MSS_Vat.ebr.448/manifest.json) gives every address. They look like `https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.448/Vat.ebr.448_0060_fa_0028v.jp2/full/full/0/default.jpg`, where 0060 is the image number. Download slowly, and don't commit them.
 - **Hebrew text with marks:** the npm package `morphhb` 2.0.2, unpacked in `/tmp/taam/txt/mh/`.
-- **Onkelos text:** Sefaria's public export, the Hebrew `merged.json` for each book under `https://storage.googleapis.com/sefaria-export/json/Tanakh/Targum/Onkelos/Torah/`, saved as `/tmp/taam/txt/onk_Genesis.json` and so on.
+- **Onqelos text:** Sefaria's public export, the Hebrew `merged.json` for each book under `https://storage.googleapis.com/sefaria-export/json/Tanakh/Targum/Onkelos/Torah/`, saved as `/tmp/taam/txt/onk_Genesis.json` and so on.
 - **Old-site exports** for Genesis 20-41 (`ex_*.json`), used by the test step. That site is off, so ask Joseph for them.
 
-Order: `fulltext.py` (joins the texts), `prep.py` (lines and rough letters), `pal.py` (place in the Torah), `cutp.py` (labelled letters), `btrain.py` (training), `bev.py` (scores). `prep.py`, `pal.py` and `cutp.py` take a page range such as `"range(10,711)"`. `mac-mini/taam448/` has newer versions of `btrain.py` and `bev.py`, which use the Mac's graphics chip. They need the letter crops and two test files, `eval.json` and `eval.npz`, which are only on the Mac mini. Training the small network takes about 10 minutes on an M1 Mac mini, and the wider one about 20.
+Order: `fulltext.py` (joins the texts), `prep.py` (lines and rough letters), `pal.py` (place in the Tora), `cutp.py` (labelled letters), `btrain.py` (training), `bev.py` (scores). `prep.py`, `pal.py` and `cutp.py` take a page range such as `"range(10,711)"`. `mac-mini/taam448/` has newer versions of `btrain.py` and `bev.py`, which use the Mac's graphics chip. They need the letter crops and two test files, `eval.json` and `eval.npz`, which are only on the Mac mini. Training the small network takes about 10 minutes on an M1 Mac mini, and the wider one about 20.
 
 ## How to contribute
 
@@ -189,7 +189,7 @@ Order: `fulltext.py` (joins the texts), `prep.py` (lines and rough letters), `pa
 
 1. **Make the model run from a clean copy:** one settings file for folders, one list of Python packages, and a script that downloads the photos and texts.
 2. **Write the Aramaic accuracy script.** It should compare model readings with reviewers' answers, report how often reviewers agree with each other, and treat `MERKHA`, `MERKHA_ONLY` and `METEG` as one class, and `PASHTA`, `QADMA` and `QADMA_AZLA` as another. Build it with made-up answers. Real ones come from Joseph, and none may be dropped.
-3. **Find out why revia is missed** (84% found). Is it the cutting, the labels, or faint dots?
+3. **Find out why reḇiyaʻ is missed** (84% found). Is it the cutting, the labels, or faint dots?
 4. **Keep meteg in the original editor.** Its text reader (`packages/core/src/unicode.ts`) drops meteg and silluq (U+05BD). Ask Joseph before changing saved data.
 5. **Repeat the pattern counts on Vat.ebr.19**, to see whether a second scribe does the same.
 6. **Make the review site's tests run anywhere.** `tests/*.cjs` have fixed paths from one machine.
