@@ -172,7 +172,7 @@ Order: `fulltext.py` (joins the texts), `prep.py` (lines and rough letters), `pa
 5. **Joseph approves and merges.** Don't merge your own pull request, force-push, or rewrite history.
 6. Keep pull requests small, and say in plain words what changed and how you checked it.
 
-**What a push does:** it does not change taam.im. Vercel does build a copy of the *original editor*, at its own vercel.app address, for every pushed branch and every merge into `main`.
+**What a push does:** it does not change taam.im. Vercel does build a copy of the *original editor*, at its own vercel.app address, for every pushed branch and every merge into `main`. On December 30 and 31, 2026 those test builds failed, even with no change to the editor's code. That check isn't required, so it doesn't block a merge.
 
 ## What you can't reach
 
