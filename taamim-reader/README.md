@@ -77,7 +77,7 @@ Counted in Vat.ebr.448 from the model's readings, **not checked by an expert**:
 
 ## Names of the marks
 
-**Careful:** Joseph's "Qadma" is the code's `PASHTA`, and "Azla" is the code's `QADMA`. On the site they are one button since 2026-12-31 17:56 ET, stored as `QADMA_AZLA`.
+**Careful:** Joseph's "Qadma" is the code's `PASHTA`, and "Azla" is the code's `QADMA`. On the site they are one button since 2026-12-31 17:56 ET, stored as `QADMA_AZLA`. Earlier answers keep the code they were stored with. When scoring, count `PASHTA`, `QADMA` and `QADMA_AZLA` as one mark. The model still tells the two apart.
 
 | In code and data | Name to show people |
 | --- | --- |
@@ -89,6 +89,7 @@ Counted in Vat.ebr.448 from the model's readings, **not checked by an expert**:
 | `ZAQEF_QATAN` | Zaqef qaton |
 | **`PASHTA`** | **Qadma** |
 | **`QADMA`** | **Azla** |
+| **`QADMA_AZLA`** | **Qadma or azla** (one button on the site, not told apart) |
 | `MAHAPAKH` | Shofar mehuppakh |
 | `REVIA` | Rabiya |
 | `TEVIR` | Tebir |
@@ -186,7 +187,7 @@ Order: `fulltext.py` (joins the texts), `prep.py` (lines and rough letters), `pa
 ## Good open tasks
 
 1. **Make the model run from a clean copy:** one settings file for folders, one list of Python packages, and a script that downloads the photos and texts.
-2. **Write the Aramaic accuracy script.** It should compare model readings with reviewers' answers, report how often reviewers agree with each other, and treat `MERKHA`, `MERKHA_ONLY` and `METEG` as one class. Build it with made-up answers. Real ones come from Joseph, and none may be dropped.
+2. **Write the Aramaic accuracy script.** It should compare model readings with reviewers' answers, report how often reviewers agree with each other, and treat `MERKHA`, `MERKHA_ONLY` and `METEG` as one class, and `PASHTA`, `QADMA` and `QADMA_AZLA` as another. Build it with made-up answers. Real ones come from Joseph, and none may be dropped.
 3. **Find out why revia is missed** (84% found). Is it the cutting, the labels, or faint dots?
 4. **Keep meteg in the original editor.** Its text reader (`packages/core/src/unicode.ts`) drops meteg and silluq (U+05BD). Ask Joseph before changing saved data.
 5. **Repeat the pattern counts on Vat.ebr.19**, to see whether a second scribe does the same.
