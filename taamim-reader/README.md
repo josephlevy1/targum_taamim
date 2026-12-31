@@ -45,7 +45,8 @@ Share of Hebrew words with every mark exactly right, on 1,401 words from 16 page
 - On the 70% of words the wider network is surest about, it is right 99.1% of the time.
 - Weakest common mark: revia, 84% found. Most others are at 94% or better.
 - Merkha, meteg and silluq are one class for the model, because they are the same stroke.
-- Still running when this was written: the wider network on Vat.ebr.448 alone, and with Leningrad Codex pages added.
+- The wider network got 94.4% when trained on Vat.ebr.448 alone, and also with Leningrad Codex pages added. Those gaps are within chance, so more manuscripts haven't clearly helped yet. The bigger network did help.
+- Averaging four wide models got 94.8%, also within chance of 94.6%. The simple choice is the single model, `mwide`.
 - Lisbon 1491, a printed book, was the first test: 84% of Hebrew words. Its small Aramaic type matched poorly and was set aside.
 
 ## Decisions and rules
@@ -119,7 +120,7 @@ In the review data, `MERKHA` means "merkha, meteg or silluq, not told apart", an
 | `taamim-reader/model/lisbon-1491/` | The first pilot. It holds the shared basics: matching text, cutting letters, the small network. |
 | `taamim-reader/model/vatican-19/` | Finding Targum words in Vat.ebr.19 |
 | `taamim-reader/model/targum-patterns/` | The counts of how Targum marks relate to the Hebrew ones |
-| `taamim-reader/model/mac-mini/` | Results of the Mac mini runs. Their scripts and the 94.6% weights are still to be added. |
+| `taamim-reader/model/mac-mini/` | **Newest training runs**, with the best weights (`taam448/bm_mwide.pt`, 94.6%), all results, and the Leningrad Codex scripts. Weights trained on Leningrad photos are left out, because the rights to those photos aren't settled. |
 | `apps/`, `packages/`, `config/` | The original Taam.im editor. See the repo's main `README.md`. |
 
 ## How to run each part
@@ -162,7 +163,7 @@ It opens at http://localhost:3000. The database is not in Git, so it starts empt
 - **Onkelos text:** Sefaria's public export, the Hebrew `merged.json` for each book under `https://storage.googleapis.com/sefaria-export/json/Tanakh/Targum/Onkelos/Torah/`, saved as `/tmp/taam/txt/onk_Genesis.json` and so on.
 - **Old-site exports** for Genesis 20-41 (`ex_*.json`), used by the test step. That site is off, so ask Joseph for them.
 
-Order: `fulltext.py` (joins the texts), `prep.py` (lines and rough letters), `pal.py` (place in the Torah), `cutp.py` (labelled letters), `btrain.py` (training), `bev.py` (scores). `prep.py`, `pal.py` and `cutp.py` take a page range such as `"range(10,711)"`. Training the small network takes about 10 minutes on an M1 Mac mini, and the wider one about 20.
+Order: `fulltext.py` (joins the texts), `prep.py` (lines and rough letters), `pal.py` (place in the Torah), `cutp.py` (labelled letters), `btrain.py` (training), `bev.py` (scores). `prep.py`, `pal.py` and `cutp.py` take a page range such as `"range(10,711)"`. `mac-mini/taam448/` has newer versions of `btrain.py` and `bev.py`, which use the Mac's graphics chip. They need the letter crops and two test files, `eval.json` and `eval.npz`, which are only on the Mac mini. Training the small network takes about 10 minutes on an M1 Mac mini, and the wider one about 20.
 
 ## How to contribute
 
@@ -181,7 +182,7 @@ Order: `fulltext.py` (joins the texts), `prep.py` (lines and rough letters), `pa
 | --- | --- |
 | Reviewers' answers | Joseph will send a private view-only link separately. It shows each person's answers, flags and comments as they come in. Don't share it or put it in Git. |
 | Cloudflare: the live site and its database | Send a pull request. Joseph's side puts it live. |
-| The Mac mini, its training data and the newest weights | Ask Joseph for a run or a file. |
+| The Mac mini and its training data | Ask Joseph for a run or a file. |
 | `key.json`, the model's readings of the review words | Ask Joseph, and only if you are **not** reviewing words yourself. |
 
 ## Good open tasks

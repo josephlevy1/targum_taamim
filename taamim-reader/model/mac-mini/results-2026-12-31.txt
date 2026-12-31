@@ -25,3 +25,10 @@ GERESH          0.89/1.00   0.94/0.94   (18)
 ZAQEF_GADOL     0.92/1.00   1.00/1.00   (13)
 TELISHA_QETANA  0.67/1.00   0.67/1.00   (3)
 * merkha, meteg and silluq are one class: the same stroke.
+
+Second round (full table in taam448/eval2.log): exact words
+mwide448 = wide, Vat.ebr.448 only                         0.944
+mL       = wide, Vat.ebr.448 + Leningrad Codex            0.944
+mall     = wide, all three                                0.944
+average of mwide448, mwide, mL and mall                   0.948
+Gaps this small can be chance. Weights kept here: taam448/bm_mwide.pt.
