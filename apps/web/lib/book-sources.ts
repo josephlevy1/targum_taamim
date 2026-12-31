@@ -109,6 +109,31 @@ const FALLBACK_BOOK_SOURCES: BookSourceRow[] = [
     year: 1757,
     priority: 12,
   },
+  // Added after P1-P12 so existing priorities and gate order stay as they were.
+  {
+    referenceName: "Vat.ebr.14",
+    link: "https://digi.vatlib.it/view/MSS_Vat.ebr.14",
+    fileName: "NA",
+    location: "France",
+    year: 1239,
+    priority: 13,
+  },
+  {
+    referenceName: "Paris Hebreu 75",
+    link: "https://gallica.bnf.fr/ark:/12148/btv1b9002990f",
+    fileName: "NA",
+    location: "Sephardic script",
+    year: null,
+    priority: 14,
+  },
+  {
+    referenceName: "Berlin Rosel Bible",
+    link: "https://www.masoretica.org/?book=Genesis&chapter=1&layer=targum&manuscript=roesel&targum=onkelos&verse=1",
+    fileName: "NA",
+    location: "Ashkenaz",
+    year: null,
+    priority: 15,
+  },
 ];
 
 function getBookListPath(): string {
@@ -118,14 +143,18 @@ function getBookListPath(): string {
   return path.join(root, "book_sources", "book_list.csv");
 }
 
-function toWitnessId(referenceName: string, priority: number): string {
+export function isHebrewBooksLink(link: string): boolean {
+  return /^https?:\/\/(www\.)?hebrewbooks\.org\//i.test(link);
+}
+
+function toWitnessId(referenceName: string, priority: number, link: string): string {
   if (priority === 1) return MANUSCRIPT_WITNESS_IDS.vaticanMs448;
   if (priority === 2) return MANUSCRIPT_WITNESS_IDS.vaticanMs19;
   const normalized = referenceName
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "_")
     .replace(/^_+|_+$/g, "");
-  return `hebrewbooks_${normalized || priority}`;
+  return isHebrewBooksLink(link) ? `hebrewbooks_${normalized || priority}` : normalized || `source_${priority}`;
 }
 
 function authorityWeightForPriority(priority: number): number {
@@ -155,7 +184,7 @@ export function readBookSources(): BookSourceRow[] {
       link: cols[1],
       fileName: cols[2],
       location: cols[3],
-      year: Number.isFinite(Number(cols[4])) ? Number(cols[4]) : null,
+      year: cols[4] && Number.isFinite(Number(cols[4])) ? Number(cols[4]) : null,
       priority: Number(cols[5]),
     });
   }
@@ -166,7 +195,7 @@ export function syncWitnessesFromBookList(): { createdOrUpdated: number } {
   const repo = getRepository();
   const sources = readBookSources();
   for (const source of sources) {
-    const witnessId = toWitnessId(source.referenceName, source.priority);
+    const witnessId = toWitnessId(source.referenceName, source.priority, source.link);
     repo.upsertWitness({
       id: witnessId,
       name: source.referenceName,
