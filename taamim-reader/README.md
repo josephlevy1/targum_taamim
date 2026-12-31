@@ -77,7 +77,7 @@ Counted in Vat.ebr.448 from the model's readings, **not checked by an expert**:
 
 ## Names of the marks
 
-**Careful:** the site's "Qadma" is the code's `PASHTA`, and its "Azla" is the code's `QADMA`.
+**Careful:** Joseph's "Qadma" is the code's `PASHTA`, and "Azla" is the code's `QADMA`. On the site they are one button since 2026-12-31 17:56 ET, stored as `QADMA_AZLA`.
 
 | In code and data | Name to show people |
 | --- | --- |

@@ -28,7 +28,8 @@ Only Joseph's side can do this: it needs their Cloudflare account. A push or mer
 
 - Answer = mark names joined by `+`, or `NONE`, `UNCLEAR`, `CROP` (bad picture). A trailing `*` means it was given after opening the results, and is counted separately.
 - `MERKHA` means "merkha, meteg or silluq, not told apart": every answer before 2026-12-31 17:30 ET, and the "or meteg?" button. `MERKHA_ONLY` and `METEG` (meteg or silluq) are the separated answers.
-- Buttons show Joseph's Sephardic names; the stored codes are the standard names. **The button "Qadma" stores `PASHTA`, and "Azla" stores `QADMA`.** Before 2026-12-31 17:45 ET, the button "Qadma" stored `QADMA`.
+- Buttons show Joseph's Sephardic names; the stored codes are the standard names. **"Qadma or azla" is one button since 2026-12-31 17:56 ET, stored as `QADMA_AZLA` (not told apart).** Earlier answers stay as stored: `PASHTA` is the old "Qadma" button and `QADMA` the old "Azla" button. Count all three as one mark when scoring. Before 17:45 ET that day, the button named "Qadma" stored `QADMA`.
+- The box "Type a mark" finds a mark by its button name, other common names and spellings, or Hebrew. The names are in `ALSO` in `public/index.html`. It only chooses a button, so it adds nothing to the format.
 - `SHALSHELET`, `MERKHA_KEFULA` and `QARNEY_PARA` had no button before that time, and were recorded as `OTHER`.
 - `letters` = which letter each mark is on, by its place in the word counted from 0, joined by `+` in the same order as the marks. `?` = not sure, `-` or empty = not said. It follows the printed spelling in `words.json`, which can differ from the scribe's.
 - Flags and comments are kept apart from answers, in the table `notes`: one row per person and word, with `flag` (possible manuscript error, 0 or 1) and `comment` (up to 100 characters). A word can have a note and no answer.
