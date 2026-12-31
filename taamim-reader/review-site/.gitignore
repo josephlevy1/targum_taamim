@@ -1,0 +1,5 @@
+.dev.vars
+node_modules
+.wrangler
+# Model and Taam.im readings of the review words: reviewers must not see them, and this repo is public
+public/key.json
