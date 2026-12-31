@@ -74,7 +74,7 @@ Counted in Vat.ebr.448 from the model's readings, **not checked by an expert**:
 - Where Hebrew ויאמר has mahapakh, ואמר has merkha before ליה or לה (9 of 9), and mahapakh before longer words (33 of 33).
 - Where one Hebrew word becomes two, the second takes the Hebrew mark in 21 of 23 cases.
 
-**Proposed, not approved: the Hebrew hint.** The idea is a step after the classifier that weighs its scores against what the Hebrew verse predicts, more strongly when the picture is unclear. A clear picture that disagrees would be kept and flagged, and both readings saved. Joseph wants to talk it through first. **Don't build it until Joseph says so.**
+**The Hebrew hint is built, but not proven.** It is a step after the classifier that weighs its scores against what the Hebrew verse predicts, more strongly when the picture is unclear. A clear picture that disagrees is kept and flagged. Both readings are saved, so reviewers' answers can show whether it helps. Until then, don't call it more accurate, and don't tune it on the test words. See `taamim-reader/model/hebrew-hint/`.
 
 ## Names of the marks
 
@@ -120,6 +120,7 @@ In the review data, `MERKHA` means "merkha, meteg or silluq, not told apart", an
 | `taamim-reader/model/lisbon-1491/` | The first pilot. It holds the shared basics: matching text, cutting letters, the small network. |
 | `taamim-reader/model/vatican-19/` | Finding Targum words in Vat.ebr.19 |
 | `taamim-reader/model/targum-patterns/` | The counts of how Targum marks relate to the Hebrew ones |
+| `taamim-reader/model/hebrew-hint/` | The step that uses the Hebrew verse to help with unclear Targum marks |
 | `taamim-reader/model/mac-mini/` | **Newest training runs**, with the best weights (`taam448/bm_mwide.pt`, 94.6%), all results, and the Leningrad Codex scripts. Weights trained on Leningrad photos are left out, because the rights to those photos aren't settled. |
 | `apps/`, `packages/`, `config/` | The original Taam.im editor. See the repo's main `README.md`. |
 
@@ -194,4 +195,4 @@ Order: `fulltext.py` (joins the texts), `prep.py` (lines and rough letters), `pa
 5. **Repeat the pattern counts on Vat.ebr.19**, to see whether a second scribe does the same.
 6. **Make the review site's tests run anywhere.** `tests/*.cjs` have fixed paths from one machine.
 
-Ask Joseph first about the Hebrew hint, and about sending model readings into the editor.
+Ask Joseph first about changing how the Hebrew hint works, and about sending model readings into the editor.
