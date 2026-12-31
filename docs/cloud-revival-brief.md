@@ -20,7 +20,9 @@ Get approval before provisioning services, uploading data, deploying, or changin
 - Which images go to cloud storage? The plan stops uploads at 9 GB to stay in the free tier, and the OCR crops alone are about 12 GB.
 - The open decisions at the end of `hosting-plan.md`.
 
-## Current state
+## Current state (2026-12-30)
+
+Since this was written, `taam.im` has moved to the review site on Cloudflare, and the editor is switched off on the Mac mini.
 
 - The app runs on the Mac mini (M1, 8 GB) through PM2 on port 3000, with a Cloudflare tunnel. Both start only after a desktop login. Fixing that is on hold because of the cloud move.
 - `data/app.db`: SQLite, 273 MB, 5,829 verses, 27 patches, unchanged since 2026-09-29.
@@ -28,10 +30,10 @@ Get approval before provisioning services, uploading data, deploying, or changin
 - `region_ocr_artifacts` holds 7,870 crop paths, stored as absolute Mac paths; `crops/` has 7,800 files. The difference has not been investigated.
 - One verified database backup is in `data/backups`, on the same disk as the live database.
 
-## Uncommitted work to preserve
+## Recently merged
 
-- `scripts/backup-db.sh`: intentional and tested. Backs up only when the database has changed and keeps 24 copies.
-- `apps/web/lib/cloud-runtime.ts`: already uncommitted before this brief. Ask before discarding it.
+- `scripts/backup-db.sh`: backs up only when the database has changed and keeps 24 copies.
+- `apps/web/lib/cloud-runtime.ts`: only Vercel counts as a cloud deployment, so a production build on the Mac mini stays local.
 
 ## Done when
 
