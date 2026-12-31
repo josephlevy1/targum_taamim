@@ -8,7 +8,10 @@ function positiveInteger(value: string | undefined, fallback: number): number {
 }
 
 export function isCloudDeployment(): boolean {
-  return process.env.VERCEL === "1" || process.env.NODE_ENV === "production";
+  // NODE_ENV is also "production" on the persistent Mac host. Cloud-only
+  // services are required only in a serverless/cloud runtime, not merely for
+  // an optimized local Next.js build.
+  return process.env.VERCEL === "1";
 }
 
 export function cloudRuntimeStatus() {
