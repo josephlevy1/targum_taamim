@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Marks check results</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Hebrew:wght@500&family=Schibsted+Grotesk:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#17100b);--ink:light-dark(#24160d,#f3e9df);--soft:light-dark(#6b574a,#b9a596);--line:light-dark(#d9cec4,#4a382c);--key:light-dark(#f5f0eb,#261a12);--stage:#2c1a10;--red:light-dark(#b3261e,#e2574b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+.in{max-width:920px;margin:auto;padding-inline:16px}
+header{background:var(--stage);color:#fbf3ea;padding-block:16px 20px}
+.top{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+h1{font-size:22px;line-height:1.1;margin:0;font-weight:700;flex:1 1 200px}
+#save{font-size:14px;color:#d9c4b2}
+.bar{height:6px;background:#54382a;margin:12px 0 16px;border-radius:3px;overflow:hidden}.bar i{display:block;height:100%;background:#e9a48d;width:0}
+#pic{position:relative;margin:auto;width:min(100%,640px);background:#54382a;overflow:hidden;border-radius:4px}
+#img,#diff i{display:block;width:100%;background-repeat:no-repeat}#diff i{margin-bottom:6px}
+#pic b{position:absolute;top:0;bottom:0;background:rgba(44,26,16,.55)}
+.cap{display:flex;gap:8px 18px;justify-content:center;align-items:baseline;flex-wrap:wrap;margin-top:12px}
+.cap bdi{font:500 30px/1.2 "Noto Serif Hebrew",serif}
+main{padding-block:18px 48px}
+h2{font-size:18px;margin:0 0 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:8px}
+button{font:inherit;color:inherit;min-height:44px;border:1px solid var(--line);background:var(--key);border-radius:6px;cursor:pointer;padding:6px 10px}
+button:hover{border-color:var(--ink)}:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.grid button{display:flex;align-items:center;gap:10px;text-align:start;font-size:15px;line-height:1.2}
+.grid span{font:500 30px/1.5 "Noto Serif Hebrew",serif;flex:0 0 30px;text-align:center}
+.grid small{margin-inline-start:auto;color:var(--soft);font-size:13px}
+button[aria-pressed=true]{background:var(--red);color:light-dark(#fff,#17100b);border-color:var(--red)}button[aria-pressed=true] small{color:inherit}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.row button{flex:1 1 130px}
+.nav{justify-content:space-between;align-items:center}.nav button{flex:0 1 150px}
+label{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}input{width:20px;height:20px;accent-color:var(--red)}
+.opts{display:flex;flex-wrap:wrap;gap:0 24px;border-top:1px solid var(--line);margin-top:16px;padding-top:8px}
+p{max-width:68ch;margin:8px 0}.note{color:var(--soft);font-size:15px}
+#hint{min-height:24px}#res{border-top:1px solid var(--line);margin-top:20px;padding-top:18px}
+.fig{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:18px;margin:12px 0}.fig strong{display:block;font-size:44px;line-height:1.05}
+#diff{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}#diff button{padding:0 0 8px;overflow:hidden;text-align:start;font-size:14px}#diff div{padding-inline:8px}
+[hidden]{display:none!important}
+input[type=text],textarea{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--soft);border-radius:6px;padding:9px 12px;width:100%;height:auto;min-height:44px}
+textarea{min-height:88px;font-size:14px;overflow-wrap:anywhere}
+.go{background:var(--red);color:light-dark(#fff,#17100b);border-color:var(--red);font-weight:600}
+.panel{max-width:520px}.panel label{display:block;min-height:0;font-weight:600;margin:16px 0 6px;cursor:default}
+.sec{border-top:1px solid var(--line);margin-top:20px;padding-top:18px}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{text-align:start;padding:8px 14px 8px 0;border-bottom:1px solid var(--line)}th{font-size:14px;color:var(--soft);font-weight:600}
+#diff{margin-top:12px}
+#notes.on{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px;color:inherit}#notes i{display:block;width:100%;margin-bottom:6px;background-repeat:no-repeat}#notes p{margin:2px 0;overflow-wrap:anywhere}#notes b{color:var(--red)}
+</style></head><body><header><div class="in"><h1>Marks check results</h1></div></header><main><div class="in">
+<h2>Link to share</h2><p>Anyone can review words here. No account is needed.</p><input type="text" id="inv" readonly aria-label="Link to share">
+<section class="sec"><p class="note">If you’re reviewing words too, do that before you open the results. Words you answer in this browser afterwards are counted separately.</p>
+<div class="row"><button id="see" class="go" type="button">Show results</button></div><div id="sum"></div><div id="diff"></div></section><section class="sec"><h2>Every reviewer’s answers</h2><p><a href="review">See each reviewer’s answers, flags and comments as they come in</a></p></section><section class="sec"><h2>Flags and comments</h2><div id="notes" class="note">None yet.</div></section>
+<p><a href="answers.jsonl" download>Download every answer</a> · <a href="notes.jsonl" download>Download every flag and comment</a></p></div></main><script>{
+const $=i=>document.getElementById(i);
+const M=[['TIPEHA','Tarha','֖','1'],['MERKHA_ONLY','Ma’arikh','֥','2'],['METEG','Meteg or silluq','ֽ','M'],['MERKHA','Ma’arikh or meteg?','֥','K'],['MUNAH','Shofar holekh','֣','3'],['ETNACHTA','Atnah','֑','4'],['ZAQEF_QATAN','Zaqef qaton','֔','5'],['PASHTA','Qadma','֙','6'],['QADMA','Azla','֨','7'],['MAHAPAKH','Shofar mehuppakh','֤','8'],['REVIA','Rabiya','֗','9'],['TEVIR','Tebir','֛','T'],['DARGA','Darga','֧','D'],['GERESH','Gerish','֜','G'],['GERSHAYIM','Shene gerishin','֞',''],['ZAQEF_GADOL','Zaqef gadol','֕',''],['YETIV','Yetib','֚',''],['TELISHA_QETANA','Talsa (Up)','֩',''],['TELISHA_GEDOLA','Talsa (Down)','֠',''],['SEGOL','Segholta','֒',''],['ZARQA','Zarqa','֮',''],['PAZER','Pazer gadol','֡',''],['SHALSHELET','Shalshelet','֓',''],['MERKHA_KEFULA','Tere ta’me','֦',''],['QARNEY_PARA','Qarne phara','֟',''],['QADMA_AZLA','Qadma or azla','֨',''],['OTHER','Another mark','','']];
+const nm=Object.fromEntries(M.map(m=>[m[0],m[1]])),known=new Set(M.slice(0,14).map(m=>m[0]).concat('QADMA_AZLA','ZAQEF_GADOL','TELISHA_QETANA'));
+let all=[],ids=new Set,K=null;
+async function key(){if(!K){const r=await fetch('key.json');K=Object.fromEntries((await r.json()).map(k=>[k.id,k]))}return K}
+let SRC={};const bk=w=>w.b?SRC.books[w.b]:SRC;const url=w=>`${bk(w).base}${bk(w).pages[w.p]}/${w.g}/640,/0/default.jpg`;
+const pic=(e,w)=>Object.assign(e.style,{aspectRatio:w.ar,backgroundImage:`url("${url(w)}")`,backgroundSize:'100% 100%'});
+const bare=v=>v.replace('*',''),marks=v=>{v=bare(v);return v==='NONE'?[]:v.split('+')},judged=v=>!!v&&!['UNCLEAR','CROP'].includes(bare(v));
+const say=l=>l.length?l.map(x=>nm[x]||x).join(' and '):'no mark';
+const txt=v=>{const b=bare(v);return b==='UNCLEAR'?'unclear':b==='CROP'?'wrong word shown':say(marks(v))};
+const mod=k=>k.model.length?k.model.map(x=>x==='OTHER'?'a rare mark':nm[x]||x).join(' and '):'no mark';
+// Results, for people who can edit the page
+// The model reads merkha, meteg and silluq as one mark, so they count as one here. Qadma and azla have one button, so they do too.
+const same=y=>y==='MERKHA_ONLY'||y==='METEG'?'MERKHA':y==='PASHTA'||y==='QADMA'?'QADMA_AZLA':y,norm=l=>[...new Set(l.map(same).map(y=>known.has(y)?y:'OTHER'))].sort().join('+'),pc=(n,d)=>d?Math.round(n/d*100)+'%':'–';
+function tally(sheets,k){const by={};for(const s of sheets)for(const[i,v]of Object.entries(s.a||{}))if(v&&ids.has(i)&&judged(v)&&!v.endsWith('*'))(by[i]=by[i]||[]).push(norm(marks(v)));
+  const maj=[];let multi=0,agree=0,tie=0;for(const[i,l]of Object.entries(by)){const c={};l.forEach(x=>c[x]=(c[x]||0)+1);const o=Object.entries(c).sort((a,b)=>b[1]-a[1]);if(l.length>1){multi++;if(o.length===1)agree++}if(o[1]&&o[1][1]===o[0][1]){tie++;continue}maj.push({i,v:o[0][0],n:o[0][1],of:l.length})}
+  const more=maj.filter(x=>!k[x.i]).length;maj.splice(0,maj.length,...maj.filter(x=>k[x.i]));
+  return{maj,multi,agree,tie,more,model:maj.filter(x=>x.v===norm(k[x.i].model)).length,site:maj.filter(x=>x.v===norm(k[x.i].siteraw)).length}}
+const el=(t,x,p)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(p)p.append(e);return e};
+async function results(){
+  const o=$('sum');o.textContent='Loading results';let k,q;try{[k,q]=await Promise.all([key(),fetch('api/sheets').then(r=>{if(!r.ok)throw 0;return r.json()})])}catch(e){o.textContent='The results could not be loaded. Try again in a moment.';return}
+  const L=q.sheets,t=tally(L,k);
+  o.replaceChildren();const f=el('div',null,o);f.className='fig';for(const[n,x]of[[pc(t.model,t.maj.length),`of words where the model matches the reviewers (${t.maj.length} words)`],[pc(t.site,t.maj.length),'of words where Taam.im’s transposed mark matches the reviewers'],[pc(t.agree,t.multi),`of words where all reviewers agree (${t.multi} words answered by two or more)`]]){const d=el('div',null,f);el('strong',n,d);d.append(x)}
+  const w=el('div',null,o);w.className='tw';const T=el('table',null,w),h=el('tr',null,T);['Reviewer','Answered','Unclear','Model matches','Taam.im matches'].forEach(x=>el('th',x,h));
+  for(const s of L){const v=Object.values(s.a||{}).filter(Boolean),r=tally([s],k),e=el('tr',null,T);[s.name+'',v.length,v.filter(x=>bare(x)==='UNCLEAR').length,pc(r.model,r.maj.length),pc(r.site,r.maj.length)].forEach(x=>el('td',x,e))}
+  const note=el('p',`Where reviewers differ, the most common answer counts, and ${t.tie} tied words are left out. So are unclear and wrong-word answers, and any given after the results were opened. These are only left out of the percentages. Every answer is kept and is in the download.${t.more?` ${t.more} answered words from other manuscripts have no model reading yet, so they are not in the match figures.`:''}`,o);note.className='note';
+  const bad=t.maj.filter(x=>x.v!==norm(k[x.i].model));if(bad.length)el('h2',`Where the model differs from the reviewers${bad.length>60?' (first 60 of '+bad.length+')':''}`,o);
+  const X=Object.fromEntries(all.map(w=>[w.id,w]));$('diff').replaceChildren(...bad.slice(0,60).map(x=>{const w=X[x.i],e=document.createElement('div'),i=el('i',null,e);pic(i,w);el('div',`${w.v}. ${x.n} of ${x.of} said ${say(x.v?x.v.split('+'):[])}. Model: ${mod(k[x.i])}.`,e);return e}));
+}
+async function shownotes(){const o=$('notes');let L;try{const r=await fetch('api/sheets');if(!r.ok)throw 0;L=(await r.json()).notes}catch(e){o.textContent='These could not be loaded. Reload to try again.';return}
+  L=L.filter(n=>n.flag||n.comment);if(!L.length)return;const X=Object.fromEntries(all.map(w=>[w.id,w]));o.className='on';o.replaceChildren(...L.map(n=>{const w=X[n.word],e=document.createElement('div');pic(el('i',null,e),w);if(n.flag)el('b','Possible manuscript error',e);if(n.comment)el('p',n.comment,e);el('p',`${n.name}, ${w.v}, ${w.t} (${bk(w).name} image ${w.p})`,e).className='note';return e}))}
+$('see').onclick=()=>{try{localStorage.setItem('marks-results-seen','1')}catch(e){}$('see').textContent='Refresh results';results()};
+(async()=>{try{SRC=await(await fetch('words.json')).json();all=SRC.words;ids=new Set(all.map(w=>w.id));$('inv').value=location.origin+'/';shownotes()}catch(e){$('sum').textContent='The page could not be loaded. Reload to try again.'}})();
+}</script></body></html>
