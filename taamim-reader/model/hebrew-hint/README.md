@@ -4,7 +4,7 @@ A separate step after the picture model (`bm_mwide.pt`). It doesn't change or re
 
 ## How it works
 
-1. `halign.py` matches each Hebrew word to its Targum word or words by meaning and order. It learns a word list from the whole Torah, and allows one Hebrew word to become two or three.
+1. `halign.py` matches each Hebrew word to its Targum word or words by meaning and order. It learns a word list from the whole Tora, and allows one Hebrew word to become two or three.
 2. `hint.py` learns two things from the model's own readings of 168 pages of Vat.ebr.448, never from images 60-75: which mark to expect given the Hebrew one, and which letter it falls on given the Aramaic stress.
 3. The two are weighed together. The less sure the picture is, the more the Hebrew counts. When the picture is at least 80% sure, it is never overruled. If it differs from the Hebrew, it is flagged for a person.
 

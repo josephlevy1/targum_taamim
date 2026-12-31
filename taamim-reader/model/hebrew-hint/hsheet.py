@@ -1,6 +1,6 @@
 import pickle,cv2,base64,sys,excrop
 from hint import CL2,cons,W,L
-E=pickle.load(open('hex.pkl','rb')); SN=dict(TIPEHA='Tarha',MERKHA="Ma'arikh",MUNAH='Shofar holekh',ETNACHTA='Atnah',ZAQEF_QATAN='Zaqef qaton',PASHTA='Qadma/Azla',QADMA='Qadma/Azla',MAHAPAKH='Shofar mehuppakh',REVIA='Rabiya',TEVIR='Tebir',DARGA='Darga',GERESH='Gerish',GERSHAYIM='Shene gerishin',ZAQEF_GADOL='Zaqef gadol',YETIV='Yetib',TELISHA_QETANA='Talsa (Up)',TELISHA_GEDOLA='Talsa (Down)',SEGOL='Segholta',ZARQA='Zarqa',PAZER='Pazer gadol',OTHER='another mark',SILLUQ='Meteg / silluq',NONE='no mark',NOHEB='no match')
+E=pickle.load(open('hex.pkl','rb')); SN=dict(TIPEHA='Ṭarḥa',MERKHA='Maʼarikh',MUNAH='Shofar holekh',ETNACHTA='Atnaḥ',ZAQEF_QATAN='Zaqef qaṭon',PASHTA='Qadma/Azla',QADMA='Qadma/Azla',MAHAPAKH='Shofar mehuppakh',REVIA='Raḇiyaʻ',TEVIR='Teḇir',DARGA='Darga',GERESH='Gerish',GERSHAYIM='Shene gerishin',ZAQEF_GADOL='Zaqef gadol',YETIV='Yetiḇ',TELISHA_QETANA='Talsa (Up)',TELISHA_GEDOLA='Talsa (Down)',SEGOL='Segolta',ZARQA='Zarqa',PAZER='Pazer gadol',OTHER='another mark',SILLUQ='Meteg / silluq',NONE='no mark',NOHEB='no match')
 nm=lambda q:' + '.join(SN[CL2[m]] for _,m in q) or 'no mark'
 b=lambda a:base64.b64encode(cv2.imencode('.jpg',a,[1,92])[1]).decode()
 def cards(t,ix):

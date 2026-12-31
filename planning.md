@@ -3,13 +3,13 @@
 ## Role
 You are a senior engineer building a production-grade ingestion + alignment pipeline for scanned manuscript witnesses into an existing local web app (taam.im). The app already supports:
 - Hebrew verse (read-only)
-- Aramaic verse with an editable ta’amim layer
-- “Transpose Again”, per-ta’am confidence, low-confidence queue
-- Patch history for ta’am edits (e.g., MOVE_TAAM)
+- Aramaic verse with an editable ṭeʻamim layer
+- “Transpose Again”, per-ṭaʻam confidence, low-confidence queue
+- Patch history for ṭaʻam edits (e.g., MOVE_TAAM)
 - Verse navigator with pending/verified/flagged
 
 ## Objective
-Add a pipeline to import two scanned manuscript sources (page images) as *witnesses* for the Aramaic text (and later optionally for ta’amim), then compute:
+Add a pipeline to import two scanned manuscript sources (page images) as *witnesses* for the Aramaic text (and later optionally for ṭeʻamim), then compute:
 - per-source confidence for each verse
 - an overall/ensemble confidence
 - a cascade selection of the “working Aramaic text” per verse:
@@ -22,7 +22,7 @@ The system must tolerate missing/ripped pages and proceed with fallbacks automat
 
 ## Constraints / Inputs
 - Vatican + HebrewBooks are **scanned images only**, no transcription.
-- Manuscripts include **ta’amim but not niqqud** (letters + ta’amim marks).
+- Manuscripts include **ṭeʻamim but not niqqud** (letters + ṭeʻamim marks).
 - Scans are **page images** stored locally (directories), layout is “relatively consistent” but with damage/missing parts.
 - Must be able to “move on” when scan data is unavailable.
 - MVP can use **manual crop tagging**, but must include a path to **automated tagging**.
@@ -58,7 +58,7 @@ Add `Witness` and `WitnessVerse` concepts.
 - selected_text_normalized + selected_text_surface
 - ensemble_confidence
 - flags: disagreement, low_confidence, unavailable_sources
-- patch history for base text edits (similar to ta’am patches)
+- patch history for base text edits (similar to ṭaʻam patches)
 
 ### 2) UX / UI
 Add these screens/panels:
@@ -84,7 +84,7 @@ Add these screens/panels:
   - “Low text confidence”
   - “Scan disagreement”
   - “Unavailable/partial in scans”
-- keep separate from existing “Low ta’am confidence” queue
+- keep separate from existing “Low ṭaʻam confidence” queue
 
 ### 3) OCR + processing pipeline
 Implement as background jobs (local runner is fine).
@@ -171,7 +171,7 @@ Implement two incremental improvements:
 - Keep raw vs normalized representations separate.
 - Prefer modular job runners so OCR engine can be swapped.
 - Optimize UX for high-volume work: keyboard shortcuts, batch operations, fast diff toggles.
-- Do not attempt ta’amim-from-scan extraction in MVP unless OCR proves reliable; keep it as Phase 4.
+- Do not attempt ṭeʻamim-from-scan extraction in MVP unless OCR proves reliable; keep it as Phase 4.
 
 ## Questions you should ask ONLY if blocking
 - What is the exact baseline digital Aramaic source currently imported?
@@ -197,7 +197,7 @@ If not provided, build tools/UI to capture mapping iteratively.
 ## Implementation Update (2026-02-23)
 - Added OCR snippet-based remap flow for out-of-order witness pages/regions with conservative confidence+margin policy.
 - Added remap metadata persistence on `page_regions` for audit/review workflows.
-- Added ta'am witness-alignment storage + working consensus storage and corresponding APIs.
+- Added ṭaʻam witness-alignment storage + working consensus storage and corresponding APIs.
 - Added `/manuscripts/monitoring` page and monitoring APIs for summary/jobs/system telemetry.
 - Added M1 Mac Mini (8GB) runtime tuning defaults:
   - batch default 50 pages

@@ -1,4 +1,4 @@
-# Match each Hebrew word to its Targum word(s) by meaning and order: a word-for-word lexicon learnt from the whole Torah + spelling + order.
+# Match each Hebrew word to its Targum word(s) by meaning and order: a word-for-word lexicon learnt from the whole Tora + spelling + order.
 import pickle,numpy as np
 from collections import defaultdict
 L=pickle.load(open('full.pkl','rb')); W=defaultdict(list)

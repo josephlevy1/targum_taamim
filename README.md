@@ -1,14 +1,14 @@
-# Targum Ta'amim
+# Targum Ṭeʻamim
 
-Local-first TypeScript monorepo for ingesting Hebrew + Targum text, generating ta'amim placement on Aramaic, reviewing/editing at verse level, and exporting edited results.
+Local-first TypeScript monorepo for ingesting Hebrew + Targum text, generating ṭeʻamim placement on Aramaic, reviewing/editing at verse level, and exporting edited results.
 
-> **New work:** reading ta'amim from manuscript photos, and the review site at taam.im, are in [`taamim-reader/`](taamim-reader/README.md).
+> **New work:** reading ṭeʻamim from manuscript photos, and the review site at taam.im, are in [`taamim-reader/`](taamim-reader/README.md).
 
 ## What it includes
 
 - Next.js web app for verse editing and chapter reading.
 - SQLite-backed storage (`data/app.db`) with patch history, undo/redo, verify/flag state.
-- Import tools for TSV and a full-Torah scrape pipeline.
+- Import tools for TSV and a full-Tora scrape pipeline.
 - Export endpoints for JSON and rendered Unicode text.
 - Optional Clerk auth: reads stay public, write actions require sign-in.
 
@@ -17,7 +17,7 @@ Local-first TypeScript monorepo for ingesting Hebrew + Targum text, generating t
 - `apps/web`: Next.js app (`/` editor view, `/reading` reading view) + API routes + import scripts.
 - `packages/core`: parsing, transpose engine, Unicode renderer, patch operations.
 - `packages/storage`: SQLite repository implementation.
-- `config`: ta'amim map + transpose rules.
+- `config`: ṭeʻamim map + transpose rules.
 - `data`: database and import artifacts.
 - `scripts`: production/deploy/ops shell scripts.
 
@@ -70,7 +70,7 @@ pnpm --filter web import:targum --file=/absolute/path/targum.tsv
 pnpm --filter web transpose --range=Genesis:1:1-Genesis:1:31
 ```
 
-### Full Torah pipeline
+### Full Tora pipeline
 
 ```bash
 # scrape + write data/imports/hebrew_torah.tsv and targum_torah.tsv

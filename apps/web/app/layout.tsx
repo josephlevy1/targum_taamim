@@ -3,8 +3,8 @@ import { ClerkProvider } from "@clerk/nextjs";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Targum Ta'amim Editor",
-  description: "Verse-by-verse ta'amim transposition and correction workflow",
+  title: "Targum Ṭeʻamim Editor",
+  description: "Verse-by-verse ṭeʻamim transposition and correction workflow",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

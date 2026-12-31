@@ -1,7 +1,7 @@
 EXPECTED PAIN POINTS + WORKAROUNDS (BUILT INTO PLAN/PROMPT)
 
 A) OCR QUALITY / MANUSCRIPT VARIABILITY
-- Pain: OCR fails on faint ink, unusual glyph forms, small ta’amim marks, damaged pages.
+- Pain: OCR fails on faint ink, unusual glyph forms, small ṭeʻamim marks, damaged pages.
   Workarounds:
   - Treat OCR as producing “witness candidates” with clarity/coverage scoring, not truth.
   - Store raw crops + OCR output; allow re-run with different OCR engines/settings.
@@ -52,10 +52,10 @@ G) DETERMINISTIC EXPORT / UNICODE NORMALIZATION
   - Add export validation checks (round-trip stability tests).
 
 H) SCOPE CREEP: TA’AMIM EXTRACTION FROM SCANS
-- Pain: Extracting ta’amim from manuscript images is substantially harder and may derail MVP.
+- Pain: Extracting ṭeʻamim from manuscript images is substantially harder and may derail MVP.
   Workarounds:
-  - Defer ta’amim-from-scan extraction to a later phase unless OCR proves reliable.
-  - Use scans primarily to improve/validate base Aramaic text first; keep current Hebrew-transpose ta’amim workflow.
-  - If needed later, treat ta’amim as a separate witness layer with its own confidence and alignment.
+  - Defer ṭeʻamim-from-scan extraction to a later phase unless OCR proves reliable.
+  - Use scans primarily to improve/validate base Aramaic text first; keep current Hebrew-transpose ṭeʻamim workflow.
+  - If needed later, treat ṭeʻamim as a separate witness layer with its own confidence and alignment.
 
 (These workarounds are explicitly incorporated in Item 1’s phased plan and Item 2’s Codex build prompt.)

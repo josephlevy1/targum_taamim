@@ -677,7 +677,7 @@ function HomePageInner() {
     if (!record) return;
     const taam = selectedTaam ?? record.edited[0] ?? null;
     if (!taam) {
-      setUiMessage({ type: "info", text: "No ta'am available to move in this verse." });
+      setUiMessage({ type: "info", text: "No ṭaʻam available to move in this verse." });
       return;
     }
     if (!selectedTaam) {
@@ -726,7 +726,7 @@ function HomePageInner() {
     if (!record) return;
     const taam = selectedTaam ?? record.edited[0] ?? null;
     if (!taam) {
-      setUiMessage({ type: "info", text: "No ta'am available to delete in this verse." });
+      setUiMessage({ type: "info", text: "No ṭaʻam available to delete in this verse." });
       return;
     }
     if (!selectedTaam) {
@@ -772,7 +772,7 @@ function HomePageInner() {
     if (!record) return;
     const taam = selectedTaam ?? record.edited[0] ?? null;
     if (!taam) {
-      setUiMessage({ type: "info", text: "No ta'am available to replace in this verse." });
+      setUiMessage({ type: "info", text: "No ṭaʻam available to replace in this verse." });
       return;
     }
     if (!selectedTaam) {
@@ -1168,7 +1168,7 @@ function HomePageInner() {
         <h4>Hebrew (read-only)</h4>
         <div className="hebrew">{record?.verse.hebrewTokens.map((t) => t.surface).join(" ")}</div>
 
-        <h4>Aramaic (editable ta’amim layer)</h4>
+        <h4>Aramaic (editable ṭeʻamim layer)</h4>
         <div className="row aramaic">
           {record?.verse.aramaicTokens.map((token, tokenIndex) => {
             const tokenTaamim = record.edited.filter((t) => t.position.tokenIndex === tokenIndex);
@@ -1259,7 +1259,7 @@ function HomePageInner() {
                 ) : null}
               </div>
             ) : (
-              <div className="small">Select a ta’am badge</div>
+              <div className="small">Select a ṭaʻam badge</div>
             )}
           </section>
 
@@ -1280,7 +1280,7 @@ function HomePageInner() {
                 className={`${editPickerMode === "replace" ? "primary" : "subtle"} shortcut-btn ${selectedTaam ? "" : "soft-disabled"}`}
                 onClick={replaceSelected}
                 aria-disabled={!selectedTaam}
-                data-disabled-reason={!selectedTaam ? "Select a ta’am to enable Replace" : undefined}
+                data-disabled-reason={!selectedTaam ? "Select a ṭaʻam to enable Replace" : undefined}
               >
                 Replace <span className="kbd-hint">R</span>
               </button>
