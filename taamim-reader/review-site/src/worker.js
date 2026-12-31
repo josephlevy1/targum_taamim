@@ -1,5 +1,5 @@
 // Marks check on Cloudflare: open to anyone at /, private results link, no accounts, answers in D1. Word photos load from the Vatican Library's own server.
-const MARKS='TIPEHA MERKHA MUNAH ETNACHTA ZAQEF_QATAN PASHTA QADMA MAHAPAKH REVIA TEVIR DARGA GERESH GERSHAYIM ZAQEF_GADOL YETIV TELISHA_QETANA TELISHA_GEDOLA SEGOL ZARQA PAZER OTHER MERKHA_ONLY METEG SHALSHELET MERKHA_KEFULA QARNEY_PARA'.split(' ');
+const MARKS='TIPEHA MERKHA MUNAH ETNACHTA ZAQEF_QATAN PASHTA QADMA MAHAPAKH REVIA TEVIR DARGA GERESH GERSHAYIM ZAQEF_GADOL YETIV TELISHA_QETANA TELISHA_GEDOLA SEGOL ZARQA PAZER OTHER MERKHA_ONLY METEG SHALSHELET MERKHA_KEFULA QARNEY_PARA QADMA_AZLA'.split(' ');
 const RID=/^r_[a-z0-9]{16,40}$/,WORDS=2130,MAX_REVIEWERS=10000;
 const okWord=i=>/^w\d{3,4}$/.test(i)&&+i.slice(1)>=1&&+i.slice(1)<=WORDS&&i==='w'+String(+i.slice(1)).padStart(3,'0');
 const okValue=v=>{if(v===null)return true;if(typeof v!=='string'||v.length>50)return false;const b=v.replace(/\*$/,'');if(['NONE','UNCLEAR','CROP'].includes(b))return true;const m=b.split('+');return m.length<3&&m.every(x=>MARKS.includes(x))&&new Set(m).size===m.length};
