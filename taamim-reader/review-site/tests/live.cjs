@@ -1,0 +1,4 @@
+const{chromium}=require(require('child_process').execSync('npm root -g').toString().trim()+'/playwright');
+(async()=>{const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',proxy:{server:process.env.HTTPS_PROXY}});const g=await(await b.newContext({viewport:{width:1440,height:789}})).newPage();g.on('pageerror',e=>console.log('ERR',e+''));
+await g.route('**/api/sheet/**',r=>r.request().method()==='POST'?r.fulfill({json:{ok:true}}):r.continue());await g.route('https://fonts.g*/**',r=>r.abort());
+await g.goto('https://taam.im/');await g.fill('#name','x');await g.click('#begin');await g.waitForTimeout(2500);await g.evaluate(()=>{const z=document.getElementById('zoom');z.value=60;z.dispatchEvent(new Event('input'))});await g.click('[data-m=PASHTA]');await g.waitForTimeout(3000);await g.screenshot({path:'/home/user/t/live.png'});console.log(await g.innerText('#ask'),await g.innerText('#ref'));await b.close()})()

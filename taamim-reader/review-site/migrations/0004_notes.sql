@@ -1,0 +1,1 @@
+CREATE TABLE notes (reviewer TEXT NOT NULL, word TEXT NOT NULL, flag INTEGER NOT NULL, comment TEXT NOT NULL, at TEXT NOT NULL, PRIMARY KEY (reviewer, word)) WITHOUT ROWID;

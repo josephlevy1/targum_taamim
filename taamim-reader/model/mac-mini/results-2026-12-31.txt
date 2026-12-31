@@ -1,0 +1,27 @@
+Tested on Vat.ebr.448 images 60-75 (never trained on). 1,401 Hebrew words; Westminster Leningrad Codex text as the answer. One training run each.
+small   = small network, Vat.ebr.448 only (bm_small.pt in ../vatican-448-whole/)
+m448    = the same, trained on the Mac mini
+mboth   = small network, Vat.ebr.448 + Vat.ebr.19
+mwide   = wider network, Vat.ebr.448 + Vat.ebr.19
+
+                small   m448    mboth   mwide
+exact words     0.933   0.931   0.930   0.946
+surest 70%      0.979   0.982   0.985   0.991
+
+Found / correct when named (times it occurs)
+                small       mwide
+TIPEHA          0.93/0.94   0.95/0.93   (203)
+MERKHA*         0.97/0.97   0.97/0.97   (274)
+MUNAH           0.96/0.99   0.98/0.98   (182)
+ZAQEF_QATAN     0.95/0.97   0.99/0.97   (141)
+ETNACHTA        0.94/0.99   0.98/0.98   (99)
+PASHTA          0.93/0.97   0.96/0.98   (116)
+QADMA           0.93/0.95   0.95/0.95   (42)
+MAHAPAKH        0.97/0.98   0.98/0.98   (62)
+REVIA           0.86/0.84   0.84/0.84   (44)
+TEVIR           0.91/0.94   0.94/0.97   (35)
+DARGA           1.00/1.00   1.00/1.00   (10)
+GERESH          0.89/1.00   0.94/0.94   (18)
+ZAQEF_GADOL     0.92/1.00   1.00/1.00   (13)
+TELISHA_QETANA  0.67/1.00   0.67/1.00   (3)
+* merkha, meteg and silluq are one class: the same stroke.

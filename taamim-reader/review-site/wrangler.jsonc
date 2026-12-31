@@ -1,0 +1,10 @@
+{
+  "name": "marks-check",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": true, "html_handling": "none", "not_found_handling": "none" },
+  "d1_databases": [{ "binding": "DB", "database_name": "marks-check", "database_id": "0a821c5c-179a-40d3-94f1-231502774644", "migrations_dir": "migrations" }]
+  // Secrets: INVITE, ADMIN, BACKUP_KEY and VIEWER (long random strings)
+}

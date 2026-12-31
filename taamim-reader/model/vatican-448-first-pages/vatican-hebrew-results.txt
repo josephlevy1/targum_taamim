@@ -1,0 +1,20 @@
+good letters 0.875
+HEBREW words 1401 exact 0.782
+TIPEHA          n= 203 recall 0.88 precision 0.86
+MERKHA          n= 274 recall 0.92 precision 0.77
+MUNAH           n= 182 recall 0.86 precision 0.95
+ZAQEF_QATAN     n= 141 recall 0.87 precision 0.84
+ETNACHTA        n=  99 recall 0.85 precision 0.88
+PASHTA          n= 116 recall 0.88 precision 0.90
+QADMA           n=  42 recall 0.67 precision 0.88
+MAHAPAKH        n=  62 recall 0.50 precision 0.97
+REVIA           n=  44 recall 0.16 precision 0.58
+TEVIR           n=  35 recall 0.09 precision 1.00
+DARGA           n=  10 recall 0.00 precision 0.00
+GERESH          n=  18 recall 0.72 precision 0.93
+ZAQEF_GADOL     n=  13 recall 0.46 precision 0.75
+TELISHA_QETANA  n=   3 recall 0.00 precision 0.00
+most confident 0.3 0.969 thr 0.84
+most confident 0.5 0.947 thr 0.72
+most confident 0.7 0.894 thr 0.58
+ARAMAIC words 1391 with site mark 1083 agree 0.345 words read as marked 0.77

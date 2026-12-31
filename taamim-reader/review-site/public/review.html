@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Reviewers and answers</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Hebrew:wght@500&family=Schibsted+Grotesk:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#17100b);--ink:light-dark(#24160d,#f3e9df);--soft:light-dark(#6b574a,#b9a596);--line:light-dark(#d9cec4,#4a382c);--key:light-dark(#f5f0eb,#261a12);--red:light-dark(#b3261e,#f0796d)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+header{background:#2c1a10;color:#fbf3ea;padding-block:16px}header p{margin:4px 0 0;color:#e6d5c6;font-size:14px}
+.in{max-width:1180px;margin:auto;padding-inline:16px}h1{font-size:24px;line-height:1.1;margin:0}h2{font-size:18px;margin:26px 0 8px}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{text-align:start;padding:8px 14px 8px 0;border-bottom:1px solid var(--line);white-space:nowrap}th{font-size:14px;color:var(--soft);font-weight:600}
+.f{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;margin:0 0 14px}label{display:flex;gap:8px;align-items:center;min-height:44px}input{width:20px;height:20px;accent-color:var(--red)}
+select,button{font:inherit;color:inherit;min-height:44px;border:1px solid var(--soft);background:var(--key);border-radius:6px;padding:6px 12px;max-width:100%}button{cursor:pointer}:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:22px 18px}#list i{display:block;background:var(--key) 0 0/100% 100% no-repeat;border-radius:4px;margin-bottom:6px;position:relative}
+#list i b{position:absolute;top:0;bottom:0;background:rgba(44,26,16,.5)}
+#list p{margin:1px 0;overflow-wrap:anywhere}#list strong{font-size:17px}.s{color:var(--soft);font-size:14px}.e{color:var(--red);font-weight:600}q{font-style:italic}bdi{font:500 20px/1.2 "Noto Serif Hebrew",serif}
+#more{margin:22px 0 48px}[hidden]{display:none!important}
+</style></head><body><header><div class="in"><h1>Reviewers and answers</h1><p id="st" role="status">Loading</p></div></header><main class="in">
+<h2>Reviewers</h2><div class="tw"><table><thead><tr><th>Name</th><th>Answered</th><th>Flags</th><th>Comments</th><th>Started</th><th>Last active</th></tr></thead><tbody id="who"></tbody></table></div>
+<h2>Answers, newest first</h2><div class="f"><label>Reviewer <select id="r"></select></label><label><input type="checkbox" id="only">Only flags and comments</label><span id="n" class="s"></span></div>
+<div id="list"></div><button id="more" type="button" hidden>Show more</button></main><script>{
+const $=i=>document.getElementById(i),nm=Object.fromEntries([['TIPEHA','Tarha','֖','1'],['MERKHA_ONLY','Ma’arikh','֥','2'],['METEG','Meteg or silluq','ֽ','M'],['MERKHA','Ma’arikh or meteg?','֥','K'],['MUNAH','Shofar holekh','֣','3'],['ETNACHTA','Atnah','֑','4'],['ZAQEF_QATAN','Zaqef qaton','֔','5'],['PASHTA','Qadma','֙','6'],['QADMA','Azla','֨','7'],['MAHAPAKH','Shofar mehuppakh','֤','8'],['REVIA','Rabiya','֗','9'],['TEVIR','Tebir','֛','T'],['DARGA','Darga','֧','D'],['GERESH','Gerish','֜','G'],['GERSHAYIM','Shene gerishin','֞',''],['ZAQEF_GADOL','Zaqef gadol','֕',''],['YETIV','Yetib','֚',''],['TELISHA_QETANA','Talsa (Up)','֩',''],['TELISHA_GEDOLA','Talsa (Down)','֠',''],['SEGOL','Segholta','֒',''],['ZARQA','Zarqa','֮',''],['PAZER','Pazer gadol','֡',''],['SHALSHELET','Shalshelet','֓',''],['MERKHA_KEFULA','Tere ta’me','֦',''],['QARNEY_PARA','Qarne phara','֟',''],['OTHER','Another mark','','']].map(m=>[m[0],m[1]]));
+let S={},X={},D=null,E=[],max=60,sig='';const bk=w=>w.b?S.books[w.b]:S,url=w=>`${bk(w).base}${bk(w).pages[w.p]}/${w.g}/640,/0/default.jpg`;
+const el=(t,x,p,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;if(p)p.append(e);return e},when=t=>new Date(t).toLocaleString([],{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
+function said(e){if(!e.v)return'No answer yet';const v=e.v.replace('*','');if(v==='NONE')return'No mark';if(v==='UNCLEAR')return'Unclear';if(v==='CROP')return'Wrong word shown';const l=(e.l||'').split('+'),t=[...X[e.w].t];
+  return v.split('+').map((m,i)=>(nm[m]||m)+(l[i]==='?'?', letter not sure':/^\d+$/.test(l[i]||'')?`, on ${t[l[i]]||'?'} (letter ${+l[i]+1})`:', letter not given')).join(' and ')}
+function draw(){const r=$('r').value,L=E.filter(e=>(r===''||e.r===+r)&&(!$('only').checked||e.f||e.c));$('n').textContent=`${L.length} shown in all`.replace('shown in all',L.length===1?'entry':'entries');
+  $('list').replaceChildren(...L.slice(0,max).map(e=>{const w=X[e.w],d=document.createElement('div'),i=el('i',null,d);i.style.aspectRatio=w.ar;i.style.backgroundImage=`url("${url(w)}")`;i.setAttribute('role','img');i.setAttribute('aria-label','Photo of '+w.t);const a=el('b',null,i),b=el('b',null,i);a.style.cssText=`left:0;width:${Math.max(0,w.l-2)}%`;b.style.cssText=`right:0;width:${Math.max(0,98-w.r)}%`;
+    const h=el('p',null,d);el('bdi',w.t,h);h.append(' ');el('strong',said(e),h);if(e.f)el('p','Possible manuscript error',d,'e');if(e.c)el('q',e.c,el('p',null,d));el('p',`${D.reviewers[e.r].name}, ${when(e.t)}`,d,'s');el('p',`${w.v}, ${bk(w).name} image ${w.p}, ${w.id}`,d,'s');return d}));$('more').hidden=L.length<=max}
+function build(x){D=x;const m=new Map,g=(r,w)=>{const k=r+' '+w;if(!m.has(k))m.set(k,{r,w,t:''});return m.get(k)};
+  for(const[r,w,v,l,t]of x.answers)if(X[w])Object.assign(g(r,w),{v,l,t});for(const[r,w,f,c,t]of x.notes)if(X[w]&&(f||c)){const e=g(r,w);e.f=f;e.c=c;if(t>e.t)e.t=t}
+  E=[...m.values()].sort((a,b)=>a.t<b.t?1:a.t>b.t?-1:0);const keep=$('r').value,R=x.reviewers.map((r,i)=>{const e=E.filter(y=>y.r===i);return{...r,i,a:e.filter(y=>y.v).length,f:e.filter(y=>y.f).length,c:e.filter(y=>y.c).length,last:e[0]?.t||r.first}}).sort((a,b)=>a.last<b.last?1:-1);
+  $('who').replaceChildren(...R.map(r=>{const t=document.createElement('tr');[r.name,r.a,r.f,r.c,when(r.first),when(r.last)].forEach(v=>el('td',v,t));return t}));
+  $('r').replaceChildren(...[['','Everyone'],...R.map(r=>[r.i,`${r.name} (${r.a})`])].map(([v,t])=>{const o=el('option',t);o.value=v;return o}));$('r').value=keep;if($('r').selectedIndex<0)$('r').value='';draw()}
+async function load(){try{const r=await fetch('api/review');if(!r.ok)throw 0;const t=await r.text();if(t!==sig){sig=t;build(JSON.parse(t))}$('st').textContent=`Up to date at ${new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})}. Checks for new answers every minute. View only.`}catch(e){$('st').textContent='The answers could not be loaded. Trying again in a minute.'}}
+$('r').onchange=$('only').onchange=()=>{max=60;draw()};$('more').onclick=()=>{max+=60;draw()};
+(async()=>{try{const r=await fetch('words.json');if(!r.ok)throw 0;S=await r.json();X=Object.fromEntries(S.words.map(w=>[w.id,w]))}catch(e){$('st').textContent='The page could not be loaded. Reload to try again.';return}load();setInterval(()=>{if(!document.hidden)load()},60000);addEventListener('visibilitychange',()=>{if(!document.hidden)load()})})();
+}</script></body></html>

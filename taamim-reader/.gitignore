@@ -1,0 +1,17 @@
+# This repo is public: no manuscript photos, cropped letters, model readings of test words, or reviewers' answers
+*.jpg
+*.jpeg
+*.png
+*.jp2
+*.tar
+*.npz
+crops*/
+key.json
+sheet_key.json
+answers*.json*
+tokens.json
+last-run.json
+.dev.vars
+.env*
+node_modules/
+.wrangler/
