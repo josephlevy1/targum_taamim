@@ -2,6 +2,8 @@
 
 Local-first TypeScript monorepo for ingesting Hebrew + Targum text, generating ta'amim placement on Aramaic, reviewing/editing at verse level, and exporting edited results.
 
+> **New work:** reading ta'amim from manuscript photos, and the review site at taam.im, are in [`taamim-reader/`](taamim-reader/README.md).
+
 ## What it includes
 
 - Next.js web app for verse editing and chapter reading.
