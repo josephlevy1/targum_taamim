@@ -31,6 +31,7 @@ button:hover{border-color:var(--ink)}button:disabled{opacity:.45;cursor:default}
 #stage.ask #word button,#stage.ask #unsure{border-color:#e9a48d}
 #ask{text-align:center;margin:0 auto 4px;min-height:23px;font-weight:600}
 #abbr{text-align:center;font-size:14px;color:#e6d5c6;margin:2px auto 0;max-width:none}#abbr bdi{font:500 17px/1.2 "Noto Serif Hebrew",serif}
+#where{text-align:center;font-size:13.5px;line-height:1.3;color:#e6d5c6;margin:3px auto 0;max-width:none;text-wrap:balance}@media(max-width:899px){.typing #where{display:none}}
 #ref{text-align:center;font-size:12.5px;color:#d9c4b2;margin:4px auto 0;max-width:none}
 .head{display:flex;flex-wrap:wrap;gap:0 18px;align-items:center;justify-content:space-between}.head h2{margin:0}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(122px,31%),1fr));gap:6px;margin-top:6px}
@@ -70,10 +71,11 @@ input[type=text]{font:inherit;color:inherit;background:var(--bg);border:1px soli
 <div class="word"><bdi id="word" lang="arc"></bdi><button id="unsure" type="button">Not sure</button></div>
 <div id="lfind"><input type="text" id="lq" role="combobox" aria-expanded="false" aria-controls="lsug" aria-autocomplete="list" aria-label="Type the name of the letter the mark is on, or its number" placeholder="Type a letter" maxlength="20" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" disabled><div id="lsug" class="sug" role="listbox" aria-label="Matching letters" hidden></div></div>
 <p id="abbr" hidden>The scribe shortened this word to <bdi lang="arc"></bdi></p>
+<p id="where" hidden></p>
 <p id="ref"></p></section>
 <main>
 <form id="who" class="panel"><h2>Help read the cantillation marks in an old Targum manuscript</h2>
-<p>You’ll see one Aramaic word at a time, from a historic targum manuscript. Choose the mark you see on it, then the letter it sits on. Any number of words helps, and you can stop and come back.</p>
+<p>You’ll see one Aramaic word at a time, from a historic targum manuscript. Choose the mark you see on it, then the letter it belongs to. Any number of words helps, and you can stop and come back.</p>
 <label for="name">Your name</label><input type="text" id="name" maxlength="60" autocomplete="name" required>
 <div class="row"><button class="go" id="begin">Start</button></div>
 <p style="margin-top:20px">Your answers are part of the crowdsourced project to train an initial model for cantillation mark identification.</p>
@@ -176,6 +178,9 @@ function pick(m){const w=W[at],v=S.a[w.id],cur=v&&judged(v)?marks(v):[],l=lets(w
   else{asking=true;put(m,'')}}
 function letter(x){const w=W[at],l=lets(w);if(!l.length)return;let i=l.indexOf('-');if(i<0)i=l.length-1;l[i]=x;asking=l.includes('-');put(bare(S.a[w.id]),l.join('+'));if(asking){if(byType)$('lq').focus();return}const more=$('two').checked&&l.length<2;if(byType){if(!more)nextOpen();$('q').focus()}else if(!more)on(w,250)}
 function state(s){const w=W[at];asking=false;if(S.a[w.id]&&bare(S.a[w.id])===ST[s])return put('');put(ST[s]);on(w,180)}
+// What counts as the mark's letter. Most marks belong to a stressed letter but their ink drifts left. A few are written at the edge of the word. See ../model/aramaic-rules/.
+const EDGE={TELISHA_QETANA:'end',SEGOL:'end',ZARQA:'end',TELISHA_GEDOLA:'start',YETIV:'start'},DRIFT='Ink can drift left. Pick the letter it belongs to, not the nearest one.';
+const WHERE=m=>EDGE[m]?`Usually written at the ${EDGE[m]} of the word. If you see it there, pick the ${EDGE[m]==='end'?'last':'first'} letter.`:joint([m])[0]==='QADMA_AZLA'?'At the very end of the word, pick the last letter. Otherwise, pick the letter it belongs to, not the nearest one.':DRIFT;
 function draw(){
   if(!begun||!W.length)return;const w=W[at],v=S.a[w.id],n=answered(),goal=n<TEST?TEST:W.length;
   $('count').textContent=n>=TEST&&n<W.length?`${n} answered. Every one still helps.`:`${n} of ${goal} answered`;$('fill').style.width=n/goal*100+'%';
@@ -184,6 +189,7 @@ function draw(){
   if(!L.length)$('lq').blur();$('unsure').disabled=$('lq').disabled=!L.length;$('unsure').setAttribute('aria-pressed',L.includes('?'));$('stage').classList.toggle('ask',asking);
   const mk=v&&judged(v)?marks(v):[];$('ask').textContent=asking?`Which letter is the ${mk[L.indexOf('-')]==='OTHER'||mk[L.indexOf('-')]==='MERKHA'?'mark':nm[mk[L.indexOf('-')]].toLowerCase()} on?`:$('two').checked&&L.length===1?'Now choose the second mark':'';
   $('abbr').hidden=!w.ab;if(w.ab)$('abbr').querySelector('bdi').textContent=w.ab+'׳';
+  $('where').hidden=!asking;if(asking)$('where').textContent=WHERE(mk[L.indexOf('-')]);
   $('ref').textContent=`${w.v}, ${bk(w).name} image ${w.p}. Photo © Biblioteca Apostolica Vaticana`;
   const c=v&&judged(v)?marks(v):[];document.querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-pressed',joint(c).includes(b.dataset.m)));
   for(const s in ST)$(s).setAttribute('aria-pressed',!!v&&bare(v)===ST[s]);
