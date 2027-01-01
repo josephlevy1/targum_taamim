@@ -1,185 +1,58 @@
-# Targum Ṭeʻamim
+# Taam.im: the ṭeʻamim of Targum Onqelos
 
-Local-first TypeScript monorepo for ingesting Hebrew + Targum text, generating ṭeʻamim placement on Aramaic, reviewing/editing at verse level, and exporting edited results.
+Targum Onqelos, the Aramaic translation of the Tora, was sung with ṭeʻamim (cantillation marks). Few manuscripts write those marks on the Aramaic, and this project has found no complete, checked text of them. Taam.im is working toward one.
 
-> **New work:** reading ṭeʻamim from manuscript photos, and the review site at taam.im, are in [`taamim-reader/`](taamim-reader/README.md).
+**The direction:** read the marks from old manuscripts that contain them, and have people who know ṭeʻamim check the readings. The project began as an editor that *guesses* the Aramaic marks by copying them over from the Hebrew verse. Now the manuscripts come first.
 
-## What it includes
+**[Mark a few words at taam.im](https://taam.im).** You only need a name, not an account.
 
-- Next.js web app for verse editing and chapter reading.
-- SQLite-backed storage (`data/app.db`) with patch history, undo/redo, verify/flag state.
-- Import tools for TSV and a full-Tora scrape pipeline.
-- Export endpoints for JSON and rendered Unicode text.
-- Optional Clerk auth: reads stay public, write actions require sign-in.
+## How it works
 
-## Repository layout
+1. **Learn from the Hebrew.** Some manuscripts write each Hebrew verse followed by its Targum, in one scribe's hand, with ṭeʻamim on both. The Hebrew marks are already known, so a small image model can learn that scribe's marks without anyone labelling them by hand.
+2. **Read the Aramaic.** The same model then reads the marks on the Targum in the same manuscript. The main source is [Vat.ebr.448](https://digi.vatlib.it/view/MSS_Vat.ebr.448) in the Vatican Library, and the second is Vat.ebr.19.
+3. **Ask people.** At taam.im, reviewers see photos of Aramaic words and mark what they see. Their answers show how accurate the model is.
+4. **Bring the editor back.** The aim is for the model's readings to appear in the original editor as suggestions that a person accepts or corrects.
 
-- `apps/web`: Next.js app (`/` editor view, `/reading` reading view) + API routes + import scripts.
-- `packages/core`: parsing, transpose engine, Unicode renderer, patch operations.
-- `packages/storage`: SQLite repository implementation.
-- `config`: ṭeʻamim map + transpose rules.
-- `data`: database and import artifacts.
-- `scripts`: production/deploy/ops shell scripts.
+## Where things stand
 
-## Prerequisites
+As of December 31, 2026:
 
-- Node.js `22.x` (`.nvmrc`)
-- pnpm `9.15.4+`
+| Part | Status |
+| --- | --- |
+| Review site at [taam.im](https://taam.im) | Live, with 2,130 Aramaic words from two manuscripts |
+| Reading the marks on Hebrew | 94.6% of words exactly right, on pages the model never saw |
+| Reading the marks on **Aramaic** | **Accuracy not measured yet.** It needs more reviewers' answers. Don't assume the Hebrew figure carries over. |
+| Using the Hebrew verse as a hint for unclear Aramaic marks | Built, but not proven to help |
+| Original editor | Switched off at taam.im for now. The code is still here. |
+| Model readings in the editor | Not built |
 
-```bash
-nvm install
-nvm use
-corepack enable
-corepack prepare pnpm@9.15.4 --activate
-pnpm install
-```
+Next: collect enough answers to measure the Aramaic accuracy, then decide whether the Hebrew hint is worth using and how the readings should go into the editor.
 
-## Local development
+## What's in this repo
 
-```bash
-pnpm dev
-```
+| Folder | What it is |
+| --- | --- |
+| [`taamim-reader/`](taamim-reader/README.md) | **The current work.** Start with its guide: results, rules, setup and open tasks. |
+| [`taamim-reader/review-site/`](taamim-reader/review-site/README.md) | The review site at taam.im |
+| `taamim-reader/model/` | The code that finds, cuts and reads the marks |
+| `apps/`, `packages/`, `config/`, `scripts/` | The original editor. See [`docs/editor.md`](docs/editor.md). |
+| `data/` | Imported texts and older page scans used by the editor |
+| `docs/`, `planning.md`, `todo.md` | Editor documents and older plans, kept for reference |
 
-App runs at `http://localhost:3000`.
+## Run it on your computer
 
-## Environment
+- **Review site:** needs Node 22. Follow [these steps](taamim-reader/README.md#review-site).
+- **Original editor:** needs Node 22 and pnpm 9.15.4. Run `pnpm install`, then `pnpm dev`, and open http://localhost:3000. Details are in [`docs/editor.md`](docs/editor.md).
+- **Model:** doesn't run from a clean copy yet. [What it needs](taamim-reader/README.md#model) is written down.
 
-Create/update `apps/web/.env`:
+## Contributing
 
-```bash
-# Server binding
-PORT=3000
-HOSTNAME=0.0.0.0
+Read [how to contribute](taamim-reader/README.md#how-to-contribute) and the [rules](taamim-reader/README.md#decisions-and-rules) first. Make one branch per change, then open a pull request into `main`.
 
-# Clerk (required for mutation APIs)
-NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=pk_live_or_test_xxx
-CLERK_SECRET_KEY=sk_live_or_test_xxx
-```
+**This repo is public.** Never commit manuscript photos, cropped letters, reviewers' names or answers, private links, keys, or the model's readings of the review words.
 
-If Clerk keys are missing, mutation endpoints return auth-unavailable (`503`).
+## Sources
 
-## Data import and generation
-
-Input format: TSV with `verse_id<TAB>text` (example verse id: `Genesis:1:1`).
-
-### Import from local TSV
-
-```bash
-pnpm --filter web import:hebrew --file=/absolute/path/hebrew.tsv
-pnpm --filter web import:targum --file=/absolute/path/targum.tsv
-pnpm --filter web transpose --range=Genesis:1:1-Genesis:1:31
-```
-
-### Full Tora pipeline
-
-```bash
-# scrape + write data/imports/hebrew_torah.tsv and targum_torah.tsv
-pnpm --filter web scrape:torah
-
-# end-to-end run with checkpointing/resume
-pnpm --filter web run:torah --resume
-```
-
-Useful flags:
-
-- `--books=Genesis,Exodus`
-- `--chapters=1-3`
-- `--delay-ms=500`
-- `--retries=3`
-- `--no-cache`
-- `--force`
-
-Pipeline artifacts are saved under `data/imports/` (manifest, TSV outputs, checkpoint, cache).
-
-## HTTP API
-
-Read endpoints (public):
-
-- `GET /api/verses`
-- `GET /api/verse/:verseId`
-- `GET /api/reading?book=Genesis&chapter=1`
-- `GET /api/export/json?range=Genesis:1:1-Genesis:1:31`
-- `GET /api/export/unicode?range=Genesis:1:1-Genesis:1:31`
-- `GET /api/manuscripts/sources`
-- `GET /api/manuscripts/witnesses`
-- `GET /api/manuscripts/pages?witnessId=<id>`
-- `GET /api/manuscripts/regions?pageId=<id>`
-- `GET /api/manuscripts/progress?witnessId=<id>`
-
-Import endpoints:
-
-- `POST /api/import/hebrew` with `{ "content": "Genesis:1:1\t..." }`
-- `POST /api/import/targum` with `{ "content": "Genesis:1:1\t..." }`
-
-Mutation endpoints (Clerk sign-in required):
-
-- `POST /api/transpose/:verseId`
-- `POST /api/verse/:verseId/patch`
-- `POST /api/verse/:verseId/undo`
-- `POST /api/verse/:verseId/redo`
-- `POST /api/verse/:verseId/reset`
-- `POST /api/verse/:verseId/verify`
-- `POST /api/verse/:verseId/flag`
-- `POST /api/manuscripts/witnesses` (`action=sync_book_list` or create witness)
-- `POST /api/manuscripts/pages/import`
-- `POST /api/manuscripts/regions`
-- `DELETE /api/manuscripts/regions/:regionId`
-- `POST /api/manuscripts/ocr/run`
-- `POST /api/manuscripts/split/run`
-- `POST /api/manuscripts/confidence/recompute`
-- `POST /api/manuscripts/cascade/recompute`
-- `POST /api/manuscripts/verse/:verseId/select`
-- `POST /api/manuscripts/verse/:verseId/undo`
-- `POST /api/manuscripts/verse/:verseId/redo`
-- `POST /api/manuscripts/regions/:regionId/split`
-
-Manuscript exports/review:
-
-- `GET /api/manuscripts/verse/:verseId/witnesses`
-- `GET /api/manuscripts/verse/:verseId/patches`
-- `GET /api/manuscripts/review-queue?filter=low_confidence|disagreement|unavailable_partial`
-- `GET /api/manuscripts/export/working-text`
-- `GET /api/manuscripts/export/confidence`
-- `GET /api/manuscripts/export/diffs`
-- `GET /api/manuscripts/jobs/ocr`
-- `POST /api/manuscripts/retag/remap`
-- `POST /api/manuscripts/taamim/align/run`
-- `POST /api/manuscripts/taamim/cascade/recompute`
-- `GET /api/manuscripts/verse/:verseId/taamim/witnesses`
-- `GET /api/manuscripts/verse/:verseId/taamim/consensus`
-- `POST /api/manuscripts/verse/:verseId/taamim/apply-consensus`
-- `GET /api/manuscripts/monitoring/summary`
-- `GET /api/manuscripts/monitoring/jobs`
-- `GET /api/manuscripts/monitoring/system`
-
-When signed out, mutation routes return `401`. Patch entries are attributed to Clerk username (fallback to email local-part, then user-id prefix).
-
-## Quality checks
-
-```bash
-pnpm typecheck
-pnpm test
-pnpm build
-```
-
-## Production / taam.im
-
-```bash
-pnpm start:prod
-pnpm stop:prod
-pnpm backup
-```
-
-Cloudflare tunnel + uptime checks:
-
-```bash
-pnpm deploy:taam:setup
-pnpm deploy:taam:check
-pnpm pm2:startup:setup
-```
-
-Runbooks:
-
-- `docs/issue-1-mac-mini-uptime.md`
-- `docs/next-steps-issue2.md`
-- `docs/m1-8gb-runtime-profile.md`
+- **Manuscript photos** on the review site load from the [Vatican Library](https://digi.vatlib.it). New photos aren't stored here.
+- **Hebrew text with ṭeʻamim:** the Westminster Leningrad Codex, through the `morphhb` package.
+- **Targum Onqelos text:** Sefaria's public export, and the editor's own import.
