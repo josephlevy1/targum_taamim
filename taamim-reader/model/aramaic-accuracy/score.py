@@ -37,8 +37,9 @@ def merged(mark):
 
 class Answer:
     """One person's answer on one word. marks is None for 'unclear' and 'wrong word shown'."""
-    def __init__(self, who, word, value, letters=None):
+    def __init__(self, who, word, value, letters=None, maqaf=False):
         self.who, self.word, self.value = who, word, value
+        self.maqaf = bool(maqaf)                   # the person saw a maqqaf after the word. False means not said.
         self.seen = value.endswith('*')            # given after opening the results
         self.code = value.removesuffix('*')
         codes = [] if self.code == 'NONE' else self.code.split('+')
@@ -85,15 +86,17 @@ def load_answers(path):
         d = [d]
     if isinstance(d, list):
         names = {r['reviewer']: r.get('name') for r in d}
-        rows = [(r['reviewer'], r['word'], r['value'], r.get('letters')) for r in d]
+        rows = [(r['reviewer'], r['word'], r['value'], r.get('letters'), r.get('maqaf')) for r in d]
     elif d.get('format') == 'marks-check-copy-1':
         names = {r['id']: r['name'] for r in d['reviewers']}
-        rows = [(r['id'], a[0], a[1], a[3] if len(a) > 3 else None) for r in d['reviewers'] for a in json.loads(r['answers'])]
+        joined = {(r['id'], n[0]) for r in d['reviewers'] for n in json.loads(r.get('notes') or '[]') if len(n) > 4 and n[4]}
+        rows = [(r['id'], a[0], a[1], a[3] if len(a) > 3 else None, (r['id'], a[0]) in joined) for r in d['reviewers'] for a in json.loads(r['answers'])]
         if len(rows) != d['counts']['answers']:
             raise ValueError(f"{path} is incomplete: it holds {len(rows)} answers but says {d['counts']['answers']}")
     elif 'reviewers' in d and 'answers' in d:
         names = {i: r['name'] for i, r in enumerate(d['reviewers'])}
-        rows = [tuple(a[:4]) for a in d['answers']]
+        joined = {(n[0], n[1]) for n in d.get('notes', []) if len(n) > 5 and n[5]}
+        rows = [(*a[:4], (a[0], a[1]) in joined) for a in d['answers']]
     else:
         raise ValueError(f'{path} is not a download from the review site')
     twice = [k for k, n in Counter(r[:2] for r in rows).items() if n > 1]
@@ -201,6 +204,17 @@ def model_as_reviewer(answers, source):
     return len(many), people, sum(sum(source.matches(w, a.marks) for a in l) / len(l) for w, l in many.items()) / len(many)
 
 
+def maqqaf(answers, source=None):
+    """Words joined to the next one. A "no mark" there is expected. Without a maqqaf, the scribe may have left the mark out."""
+    joined = [a for a in answers if a.maqaf]; none = [a for a in answers if a.scored and not a.marks]
+    s = dict(answers=len(joined), words=len({a.word for a in joined}), none=sum(a.scored and not a.marks for a in joined), marked=sum(a.scored and bool(a.marks) for a in joined))
+    s['other'] = s['answers'] - s['none'] - s['marked']; s['none_alone'] = len(none) - s['none']
+    if source:
+        for name, l in (('none', [a for a in none if a.maqaf]), ('none_alone', [a for a in none if not a.maqaf])):
+            l = [a for a in l if a.word in source.by]; s[name + '_model'] = sum(source.matches(a.word, a.marks) for a in l), len(l)
+    return s
+
+
 # ---------- the report ----------
 
 def pc(k, n):
@@ -253,6 +267,17 @@ def report(answers, names, words, sources, show_names=False, out=print):
     mixed = sum(1 for l in by_word(unseen).values() if any(a.code == 'UNCLEAR' for a in l) and any(a.scored for a in l))
     if mixed:
         out(f'  On {mixed} words, one person said "unclear" and another gave an answer.')
+
+    m = maqqaf(answers, next(iter(sources.values()), None))
+    if m['answers']:
+        out('\nWORDS WITH A MAQQAF (joined to the next word)')
+        out(f'  Seen in {m["answers"]} answers, on {m["words"]} words: {m["none"]} with "no mark", {m["marked"]} with a mark as well, {m["other"]} not compared.')
+        rows = [['"No mark", with a maqqaf', m['none']], ['"No mark", no maqqaf noted', m['none_alone']]]
+        if sources:
+            for r, k in zip(rows, ('none_model', 'none_alone_model')):
+                r.append(pc(*m[k]))
+        table(['', 'Answers', *([f'Also no mark: {next(iter(sources))}'] if sources else [])], rows, out)
+        out('  With a maqqaf, the word needs no mark of its own. Without one, the scribe may have left the mark out, or the maqqaf was not noted: the button did not exist at first.')
 
     if not sources:
         out('\nNo readings were given, so the model is not scored.')
