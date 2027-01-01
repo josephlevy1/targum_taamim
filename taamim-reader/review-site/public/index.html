@@ -60,6 +60,8 @@ input[type=text]{font:inherit;color:inherit;background:var(--bg);border:1px soli
 .on #pic{width:min(100%,900px,calc((100dvh - var(--rest,450px))*var(--ar,2.4)))}.on #pic:has(~ #abbr:not([hidden])){--rest:474px}.on header{grid-column:1/3}.on #stage{position:static;padding-top:8px}.on #nav{grid-area:3/1}.on main{grid-area:2/2/4/3;overflow-y:auto;padding-block:14px}
 .on main>*{max-width:760px}
 .on #stage{position:relative}}
+/* Short laptop windows: trim the empty space at the bottom, so the page still fits without scrolling when the note about the letter shows. */
+@media(min-width:900px) and (max-height:640px){.on #nav{padding-block:0 4px}.on #hint{margin-top:2px}.on #stage{padding-bottom:6px}}
 @media(max-width:899px){#find{flex:1 0 100%}.typing #stage :is(.zoom,.word,#ask,#abbr,#ref),.typing .head,.lettering #stage .zoom{display:none}.on h1{font-size:16px}.grid small{display:none}.grid span{flex-basis:18px}.grid button{gap:5px;padding-inline:6px}#ref{font-size:11px}#nav .nb{flex-wrap:wrap}#nav .nb button,#nav .cm{flex:1 1 100%}main{padding-top:10px}.zoom{min-height:34px}#ask{margin:0 auto 2px}.lettering #ask{margin-top:7px}}
 </style></head><body><div id="app">
 <header><h1>Aramaic marks check</h1><span id="save" role="status"></span><span id="count"></span><button id="more" type="button" popovertarget="later" hidden>Continue later</button><div class="bar"><i id="fill"></i></div></header>

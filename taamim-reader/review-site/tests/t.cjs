@@ -2,7 +2,7 @@ const{chromium}=require('/'+require('child_process').execSync('npm root -g').toS
 const W='/home/user/marks-cloud',D='/tmp/md',env={...process.env,CI:'1',WRANGLER_SEND_METRICS:'false'};fs.rmSync(D,{recursive:true,force:true});fs.rmSync('/tmp/bk',{recursive:true,force:true});
 const wr=(...a)=>cp.execFileSync('npx',['wrangler',...a],{cwd:W,env,stdio:['ignore','pipe','pipe']}).toString();
 const sql=c=>wr('d1','execute','marks-check','--local','--persist-to',D,'--command',c);
-const later=['0003_letters.sql','0004_notes.sql'];
+const later=['0003_letters.sql','0004_notes.sql','0005_maqaf.sql'];
 const U='http://127.0.0.1:8125';const post=(id,b)=>fetch(U+'/api/sheet/'+id,{method:'POST',body:JSON.stringify(b)}).then(r=>r.status),get=id=>fetch(U+'/api/sheet/'+id).then(r=>r.json());
 (async()=>{for(const x of later)fs.renameSync(W+'/migrations/'+x,'/tmp/'+x);try{wr('d1','migrations','apply','marks-check','--local','--persist-to',D)}finally{for(const x of later)fs.renameSync('/tmp/'+x,W+'/migrations/'+x)}
 const P='r_plannedplannedplanned',L='r_legacylegacylegacy00';const plan=[...Array(1000)].map((_,i)=>(((i*7)%1000)+1).toString(36)).join('.');
