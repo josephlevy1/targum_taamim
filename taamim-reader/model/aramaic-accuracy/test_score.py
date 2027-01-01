@@ -59,6 +59,13 @@ class Counting(unittest.TestCase):
         self.assertAlmostEqual(agreement(rows)['alpha'], .743, 3)
         self.assertEqual(agreement(answers((0, 'a', 'NONE'), (1, 'a', 'NONE')))['alpha'], None)
 
+    def test_maqqaf(self):
+        a = answers((0, 'w001', 'NONE', None, True), (1, 'w001', 'NONE'), (0, 'w201', 'MUNAH', '0', 1), (1, 'w201', 'UNCLEAR', None, 1), (2, 'w201', 'NONE*', None, 1), (0, 'w1001', 'NONE'))
+        src = Source({'w001': Reading([]), 'w201': Reading(['MUNAH']), 'w1001': Reading(['TIPEHA'])})
+        self.assertEqual(score.maqqaf(a, src), dict(answers=4, words=2, none=1, marked=1, other=2, none_alone=2, none_model=(1, 1), none_alone_model=(1, 2)))
+        plain = [Answer(x.who, x.word, x.value) for x in a]           # a maqqaf changes none of the other figures
+        self.assertEqual(accuracy(a, src), accuracy(plain, src)); self.assertEqual(agreement(a)['pairs'], agreement(plain)['pairs'])
+
     def test_wilson(self):
         lo, hi = score.wilson(90, 100); self.assertAlmostEqual(lo, .826, 3); self.assertAlmostEqual(hi, .945, 3)
         self.assertEqual(round(score.wilson(5, 5)[1], 6), 1)
@@ -73,13 +80,13 @@ class Files(unittest.TestCase):
 
     def test_the_three_downloads_give_the_same_answers(self):
         rows = [('a', 'w001', 'TIPEHA', '1'), ('a', 'w201', 'NONE', None), ('b', 'w001', 'PASHTA+METEG*', '0+?')]; T = '2027-01-01'
-        review = dict(reviewers=[dict(name='A'), dict(name='B')], notes=[], answers=[['ab'.index(r), w, v, l, T] for r, w, v, l in rows])
-        lines = ''.join(json.dumps(dict(reviewer=r, word=w, value=v, letters=l, at=T, name=r.upper())) + '\n' for r, w, v, l in rows)
-        copy = dict(format='marks-check-copy-1', counts=dict(reviewers=2, answers=3), reviewers=[dict(id=i, name=i.upper(), answers=json.dumps([[w, v, T, l] for r, w, v, l in rows if r == i])) for i in 'ab'])
+        review = dict(reviewers=[dict(name='A'), dict(name='B')], notes=[[0, 'w201', 0, '', T, 1], [1, 'w001', 1, 'x', T, 0], [1, 'w201', 1, '', T]], answers=[['ab'.index(r), w, v, l, T] for r, w, v, l in rows])
+        lines = ''.join(json.dumps(dict(reviewer=r, word=w, value=v, letters=l, at=T, name=r.upper(), maqaf=int((r, w) == ('a', 'w201')))) + '\n' for r, w, v, l in rows)
+        copy = dict(format='marks-check-copy-1', counts=dict(reviewers=2, answers=3), reviewers=[dict(id=i, name=i.upper(), answers=json.dumps([[w, v, T, l] for r, w, v, l in rows if r == i]), notes=json.dumps([['w201', 0, '', T, 1]] if i == 'a' else [['w001', 1, 'x', T]])) for i in 'ab'])
         got = []
         for n, d in (('r.json', review), ('a.jsonl', lines), ('c.json', copy)):
-            a, names = score.load_answers(self.write(n, d)); got.append([(names[x.who], x.word, x.value, x.marks, x.placed) for x in a])
-        self.assertEqual(got[0], got[1]); self.assertEqual(got[0], got[2]); self.assertEqual(len(got[0]), 3)
+            a, names = score.load_answers(self.write(n, d)); got.append([(names[x.who], x.word, x.value, x.marks, x.placed, x.maqaf) for x in a])
+        self.assertEqual(got[0], got[1]); self.assertEqual(got[0], got[2]); self.assertEqual(len(got[0]), 3); self.assertEqual([g[-1] for g in got[0]], [False, True, False])
         self.assertEqual(len(score.load_answers(self.write('one.jsonl', lines.splitlines()[0]))[0]), 1)
         for bad in (lines + lines, dict(copy, counts=dict(reviewers=2, answers=4)), dict(x=1)):
             with self.assertRaises(ValueError):
@@ -112,6 +119,11 @@ class Files(unittest.TestCase):
         text = self.run_report('--answers', self.write('r', dict(reviewers=[dict(name='A')], answers=odd, notes=[])))
         head = text.split('REVIEWERS WITH')[0].splitlines(); self.assertIn('ANSWERS: 5 from 1', head[0])
         self.assertEqual([int(l.split()[-1]) for l in head[2:6]], [2, 1, 1, 1]); self.assertIn('NEWMARK', text); self.assertIn('not in the word list', text)
+
+    def test_maqqaf_in_the_report(self):
+        d = dict(reviewers=[dict(name='A')], answers=[[0, 'w001', 'NONE', None, ''], [0, 'w201', 'NONE', None, '']], notes=[[0, 'w001', 0, '', '', 1]])
+        text = self.run_report('--answers', self.write('r', d)); self.assertIn('Seen in 1 answers, on 1 words: 1 with "no mark"', text); self.assertRegex(text, r'no maqqaf noted +1\b')
+        self.assertNotIn('MAQQAF', self.run_report('--answers', self.write('r', dict(d, notes=[]))))
 
     def test_no_answers_yet(self):
         f = demo.make(self.dir); text = self.run_report('--answers', self.write('r', dict(reviewers=[], answers=[], notes=[])), '--readings', f['key'])
