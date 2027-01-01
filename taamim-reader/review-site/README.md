@@ -36,6 +36,10 @@ Only Joseph's side can do this: it needs their Cloudflare account. A push or mer
 - Flags, comments and maqqafs are kept apart from answers, in the table `notes`: one row per person and word, with `flag` (possible manuscript error, 0 or 1), `comment` (up to 100 characters) and `maqaf` (the person sees a maqqaf after the word, 0 or 1). A word can have a note and no answer.
 - **Maqqaf** is not a mark in the answer. A word joined to the next one usually has no ṭaʻam of its own, and `NONE` is still the right answer for it. It can also carry a mark and a maqqaf. `maqaf` 0 means "not said", not "no maqqaf": the button did not exist at first, and nobody is asked about it. In the downloads it is the last item of each note, and a field in `answers.jsonl`. On the page it can be clicked, typed by name, or switched with the `-` key.
 
+## Phones
+
+On touch screens under 900 pixels wide, the photo and letters stay on screen while people scroll, so that part is kept short: the "Type a letter" box and the keyboard hints are left out, and the note about the letter takes the place of the line about the photo until a letter is chosen. Keep it short when adding anything there. `tests/phone.cjs` checks the height.
+
 ## Shading
 
 The photo is shaded outside the word. "Turn shading off" removes the shading and the outline, and a bar under the photo shows where the word is. The choice is kept in that browser only, and isn't saved with answers.
