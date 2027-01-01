@@ -40,6 +40,7 @@ button:hover{border-color:var(--ink)}button:disabled{opacity:.45;cursor:default}
 .grid button{position:relative}.grid small{position:absolute;top:2px;inset-inline-end:5px;color:var(--soft);font-size:12px}
 main button[aria-pressed=true]{background:var(--red);color:light-dark(#fff,#17100b);border-color:var(--red)}button[aria-pressed=true] small{color:inherit}
 .row{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.row button{flex:1 1 100px}
+#maqaf{display:flex;align-items:center;justify-content:center;gap:8px}#maqaf span{font:500 25px/1 "Noto Serif Hebrew",serif}
 #find{position:relative;flex:1.7 1 190px}#q::placeholder{color:var(--soft);opacity:1}
 .sug{position:absolute;z-index:3;top:calc(100% + 4px);inset-inline-start:0;width:max(100%,min(330px,calc(100vw - 32px)));background:var(--bg);border:1px solid var(--soft);border-radius:6px;padding:4px;box-shadow:0 6px 18px rgba(36,22,13,.25)}
 .sug div{display:flex;gap:10px;align-items:center;min-height:44px;padding:0 8px;border-radius:4px;cursor:pointer;line-height:1.2}.sug div>span{font:500 25px/1.5 "Noto Serif Hebrew",serif;flex:0 0 24px;text-align:center}.sug small{color:var(--soft);font-size:13px;margin-inline-start:auto;text-align:end}
@@ -82,8 +83,9 @@ input[type=text]{font:inherit;color:inherit;background:var(--bg);border:1px soli
 <div id="work" hidden>
 <div class="head"><h2>Which mark do you see on the <span id="which">bright</span> word?</h2><label><input type="checkbox" id="two">This word has two marks</label></div>
 <div class="row"><div id="find"><input type="text" id="q" role="combobox" aria-expanded="false" aria-controls="sug" aria-autocomplete="list" aria-label="Type the name of a mark" placeholder="Type a mark ( / )" maxlength="40" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><div id="sug" class="sug" role="listbox" aria-label="Matching marks" hidden></div></div><button id="none" type="button">No mark (0)</button><button id="unclear" type="button">Unclear (U)</button><button id="crop" type="button">Wrong word (W)</button></div>
+<div class="row"><button id="maqaf" type="button" aria-pressed="false"><span aria-hidden="true">־</span>Maqqaf after this word (-)</button></div>
 <div class="grid" id="marks"></div>
-<p class="note">To flag or comment on a word, do it before you choose the mark. Mark only what you see in the photo, not what you expect there. Vowels and the short line above a letter (rafe) don’t count as marks.</p>
+<p class="note">A maqqaf is a short line that joins a word to the next one. If you see one, press its button, then choose the mark or “No mark” as usual. Do this, and any flag or comment, before you choose the mark. Mark only what you see in the photo, not what you expect there. Vowels and the short line above a letter (rafe) don’t count as marks.</p>
 </div></main>
 <div id="nav" hidden><p id="hint" role="status"></p><div class="row nb"><button id="flag" type="button" aria-pressed="false">Manuscript error? (E)</button><label class="cm"><input type="text" id="comment" maxlength="100" autocomplete="off" placeholder="Comment (optional)" aria-label="Comment on this word, up to 100 characters"><span id="left"></span></label></div><div class="row"><button id="prev" type="button">Previous</button><button id="skip" type="button">Next unanswered</button><button id="next" type="button">Next</button></div></div>
 <div id="later" popover><h2>Continue later or on another device</h2><p>Your answers are here whenever you come back in this browser. To carry on elsewhere, copy your own link. Don’t share it, because it opens your answers.</p><div class="row"><button id="mine" type="button">Copy my own link</button></div><p id="copied" class="note" role="status"></p><input type="text" id="link" readonly hidden aria-label="Your own link"></div>
@@ -109,7 +111,7 @@ async function flush(){
   busy=true;note='Saving';status();let ok=false;const sent=Object.fromEntries((exists?p:Object.keys({...S.a,...S.p})).map(i=>[i,S.a[i]||null])),sentL=Object.fromEntries(Object.keys(sent).filter(i=>sent[i]&&S.l[i]).map(i=>[i,S.l[i]]));
   try{const r=await fetch(api(),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:S.name,seed:S.seed,plan:exists?undefined:S.plan,a:sent,l:sentL,n:sentN})});ok=r.ok}catch(e){}
   busy=false;clearTimeout(timer);
-  if(ok){exists=true;for(const i in sent)if((S.a[i]||null)===sent[i]&&(S.l[i]||'')===(sentL[i]||''))delete S.p[i];for(const i in sentN)if(S.n[i].f===sentN[i].f&&S.n[i].c===sentN[i].c)delete S.q[i];local();note='Saved';status();if(Object.keys(S.p).length||Object.keys(S.q).length)flush()}
+  if(ok){exists=true;for(const i in sent)if((S.a[i]||null)===sent[i]&&(S.l[i]||'')===(sentL[i]||''))delete S.p[i];for(const i in sentN)if(S.n[i].f===sentN[i].f&&S.n[i].c===sentN[i].c&&!S.n[i].m===!sentN[i].m)delete S.q[i];local();note='Saved';status();if(Object.keys(S.p).length||Object.keys(S.q).length)flush()}
   else{note='Not saved yet. Will retry.';status();timer=setTimeout(flush,4000)}
 }
 // l: the letter each mark sits on, by its place in the word from 0, in the same order as the marks. ? = not sure, - = not said yet.
@@ -162,10 +164,12 @@ const place=()=>{const i=W.findIndex(w=>w.id===S.at);return i<0?first():i};
 function go(i){keep();$('comment').blur();$('lq').value='';asking=false;at=Math.max(0,Math.min(W.length-1,i));S.at=W[at].id;local();const v=S.a[W[at].id];$('two').checked=!!v&&v.includes('+');draw();const n=W[at+1],t=new Image(),c=W[at];t.onerror=()=>{if(W[at]===c)$('hint').textContent='This photo didn’t load from the Vatican Library. Try again in a moment, or go to the next word.'};t.src=url(c);if(n){new Image().src=url(n);if(+$('zoom').value)new Image().src=wideUrl(n)}}
 function nextOpen(){for(let d=1;d<=W.length;d++){const i=(at+d)%W.length;if(!S.a[W[i].id])return go(i)}draw();$('hint').textContent='You’ve answered every word. Thank you.'}
 const on=(w,t)=>setTimeout(()=>{if(W[at]===w&&document.activeElement!==$('comment'))nextOpen()},t);
-// A flag for a possible manuscript error and a short comment, kept apart from the answer.
-function jot(w,x){const o=S.n[w.id]||{f:0,c:''},n={...o,...x};if(n.f===o.f&&n.c===o.c)return;S.n[w.id]=n;S.q[w.id]=1;local();notes();flush()}
-function notes(){const n=S.n[W[at].id]||{f:0,c:''},c=$('comment');$('flag').setAttribute('aria-pressed',!!n.f);if(document.activeElement!==c)c.value=n.c;$('left').textContent=c.value?100-c.value.length:''}
+// A flag for a possible manuscript error (f), a short comment (c) and a maqqaf after the word (m), kept apart from the answer.
+function jot(w,x){const o=S.n[w.id]||{f:0,c:''},n={...o,...x};if(n.f===o.f&&n.c===o.c&&!n.m===!o.m)return;S.n[w.id]=n;S.q[w.id]=1;local();notes();flush()}
+function notes(){const n=S.n[W[at].id]||{f:0,c:''},c=$('comment');$('flag').setAttribute('aria-pressed',!!n.f);$('maqaf').setAttribute('aria-pressed',!!n.m);if(document.activeElement!==c)c.value=n.c;$('left').textContent=c.value?100-c.value.length:''}
 let jotT=0,typed=null;const keep=()=>{clearTimeout(jotT);const w=typed;typed=null;if(w)jot(w,{c:$('comment').value.trim()})};
+const joined=w=>!!S.n[w.id]?.m,maqafIt=(m=!joined(W[at]))=>{jot(W[at],{m:m?1:0});draw()};
+$('maqaf').onclick=()=>maqafIt();
 const flagIt=()=>{const w=W[at];jot(w,{f:S.n[w.id]?.f?0:1})};
 const lets=w=>{const v=S.a[w.id],n=v&&judged(v)?marks(v).length:0,l=(S.l[w.id]||'').split('+');return Array.from({length:n},(_,i)=>l[i]||'-')};
 function pick(m){const w=W[at],v=S.a[w.id],cur=v&&judged(v)?marks(v):[],l=lets(w),i=joint(cur).indexOf(m);
@@ -189,19 +193,19 @@ function draw(){
   $('ref').textContent=`${w.v}, ${bk(w).name} image ${w.p}. Photo © Biblioteca Apostolica Vaticana`;
   const c=v&&judged(v)?marks(v):[];document.querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-pressed',joint(c).includes(b.dataset.m)));
   for(const s in ST)$(s).setAttribute('aria-pressed',!!v&&bare(v)===ST[s]);
-  $('prev').disabled=at===0;$('next').disabled=at===W.length-1;const a=v?'Your answer: '+txt(v)+(L.some(x=>x>='0'&&x<='9')?', on '+L.map(x=>x==='?'||x==='-'?'?':glyph(w,x)).join(' and '):'')+'.':'';$('hint').textContent=a;
+  $('prev').disabled=at===0;$('next').disabled=at===W.length-1;const a=v?'Your answer: '+txt(v)+(L.some(x=>x>='0'&&x<='9')?', on '+L.map(x=>x==='?'||x==='-'?'?':glyph(w,x)).join(' and '):'')+(joined(w)?', with a maqqaf after it':'')+'.':joined(w)?'Maqqaf noted. Now choose the mark, or “No mark”.':'';$('hint').textContent=a;
   notes();status();
 }
 $('marks').onclick=e=>{const b=e.target.closest('[data-m]');byType=false;if(b)pick(b.dataset.m)};
 for(const s in ST)$(s).onclick=()=>{byType=false;state(s)};
 // Typing a mark. People may type the name on the button, another common name or spelling, or Hebrew. The button's own name always comes first.
 // a=b=c: b and c are other ways people type the name a. Only a is shown.
-const ALSO={TIPEHA:'ṭippeḥa=tipeha=tifcha=tipcha,טרחא,טפחא',MERKHA_ONLY:'merkha=mercha,maʼarikh=marich=maarich,מאריך,מרכא',METEG:'silluq,sof pasuq,gaʻya,מתג,סילוק',MERKHA:'merkha or meteg,meteg',MUNAH:'munaḥ=munach,שופר הולך,מונח',ETNACHTA:'etnaḥta=etnachta,אתנח,אתנחתא',ZAQEF_QATAN:'zaqef qaṭan=katon,זקף קטן,זקף קטון',QADMA_AZLA:'pashṭa,קדמא,אזלא,פשטא',MAHAPAKH:'mahapakh=mahpach,mehuppakh=mehupach,שופר מהופך,מהפך',REVIA:'reḇiyaʻ=revia,reḇiʻi=revii,רביע,רביעי',TEVIR:'teḇir=tevir,תביר',DARGA:'דרגא',GERESH:'geresh,azla,azla geresh,גריש,גרש',GERSHAYIM:'gershayim,shene gereshin=shnei gereshin,double geresh,שני גרישין,גרשיים',ZAQEF_GADOL:'zaqef gadol=zakef gadol,זקף גדול',YETIV:'yetiḇ=yetiv,יתיב',TELISHA_QETANA:'telisha qeṭanna=telisha qetana,small telisha,talsha,תלשא,תלישא קטנה',TELISHA_GEDOLA:'telisha gedola,big telisha,talsha,תלשא,תלישא גדולה',SEGOL:'segol,סגולתא,סגול',ZARQA:'ṣinnor=tsinnor,זרקא',PAZER:'pazer,פזר גדול,פזר',SHALSHELET:'שלשלת',MERKHA_KEFULA:'merkha kefula,double merkha,tere ṭaʻame=trei taamei,תרי טעמי,מרכא כפולה',QARNEY_PARA:'qarne para=qarney para=karnei parah,קרני פרה',OTHER:'other',none:'none,nothing',unclear:'unsure,not sure',crop:'bad photo'};
+const ALSO={TIPEHA:'ṭippeḥa=tipeha=tifcha=tipcha,טרחא,טפחא',MERKHA_ONLY:'merkha=mercha,maʼarikh=marich=maarich,מאריך,מרכא',METEG:'silluq,sof pasuq,gaʻya,מתג,סילוק',MERKHA:'merkha or meteg,meteg',MUNAH:'munaḥ=munach,שופר הולך,מונח',ETNACHTA:'etnaḥta=etnachta,אתנח,אתנחתא',ZAQEF_QATAN:'zaqef qaṭan=katon,זקף קטן,זקף קטון',QADMA_AZLA:'pashṭa,קדמא,אזלא,פשטא',MAHAPAKH:'mahapakh=mahpach,mehuppakh=mehupach,שופר מהופך,מהפך',REVIA:'reḇiyaʻ=revia,reḇiʻi=revii,רביע,רביעי',TEVIR:'teḇir=tevir,תביר',DARGA:'דרגא',GERESH:'geresh,azla,azla geresh,גריש,גרש',GERSHAYIM:'gershayim,shene gereshin=shnei gereshin,double geresh,שני גרישין,גרשיים',ZAQEF_GADOL:'zaqef gadol=zakef gadol,זקף גדול',YETIV:'yetiḇ=yetiv,יתיב',TELISHA_QETANA:'telisha qeṭanna=telisha qetana,small telisha,talsha,תלשא,תלישא קטנה',TELISHA_GEDOLA:'telisha gedola,big telisha,talsha,תלשא,תלישא גדולה',SEGOL:'segol,סגולתא,סגול',ZARQA:'ṣinnor=tsinnor,זרקא',PAZER:'pazer,פזר גדול,פזר',SHALSHELET:'שלשלת',MERKHA_KEFULA:'merkha kefula,double merkha,tere ṭaʻame=trei taamei,תרי טעמי,מרכא כפולה',QARNEY_PARA:'qarne para=qarney para=karnei parah,קרני פרה',OTHER:'other',maqaf:'maqqef=makef,hyphen,מקף',none:'none,nothing',unclear:'unsure,not sure',crop:'bad photo'};
 const plain=x=>x.toLowerCase().normalize('NFD').replace(/[^a-zא-ת ]/g,'').replace(/ +/g,' ').trim();
 const fold=x=>plain(x).replace(/ /g,'').replace(/[kc]h/g,'h').replace(/gh/g,'g').replace(/t[sz]/g,'z').replace(/ph|f/g,'p').replace(/th/g,'t').replace(/[qc]/g,'k').replace(/[vw]/g,'b').replace(/[ea][iy]/g,'e').replace(/y/g,'i').replace(/u/g,'o').replace(/(.)\1+/g,'$1');
 const far=(a,b)=>{let r=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const n=[i];for(let j=1;j<=b.length;j++)n[j]=Math.min(r[j]+1,n[j-1]+1,r[j-1]+(a[i-1]!==b[j-1]));r=n}return Math.min(...r)};
 const starts=(k,q,f)=>f(k).startsWith(f(q))?0:plain(k).split(' ').some(w=>f(w).startsWith(f(q)))?1:9;
-const OPT=[...M.map(m=>({id:m[0],n:m[1],g:m[2]?'ב'+m[2]:'?'})),{id:'none',n:'No mark',g:''},{id:'unclear',n:'Unclear',g:''},{id:'crop',n:'Wrong word',g:''}].map(o=>({...o,also:(ALSO[o.id]||'').split(',').filter(Boolean).flatMap(x=>x.split('=').map((k,i,l)=>({k,n:l[0]})))}));
+const OPT=[...M.map(m=>({id:m[0],n:m[1],g:m[2]?'ב'+m[2]:'?'})),{id:'none',n:'No mark',g:''},{id:'unclear',n:'Unclear',g:''},{id:'crop',n:'Wrong word',g:''},{id:'maqaf',n:'Maqqaf after this word',g:'־'}].map(o=>({...o,also:(ALSO[o.id]||'').split(',').filter(Boolean).flatMap(x=>x.split('=').map((k,i,l)=>({k,n:l[0]})))}));
 function find(q){if(!plain(q))return[];const rank=k=>Math.min(starts(k,q,plain),2+starts(k,q,fold)),f=fold(q);
   let l=OPT.map((o,i)=>{const a=rank(o.n),b=o.also.map(x=>rank(x.k)),m=Math.min(9,...b),k=b.indexOf(m);return{o,i,s:Math.min(a,m+4),via:m<9&&m+4<a?o.also[k].n:''}}).filter(x=>x.s<9);
   if(!l.length&&f.length>3){const max=f.length>6?2:1;l=OPT.map((o,i)=>({o,i,s:Math.min(...[o.n,...o.also.map(x=>x.k)].map(k=>far(f,fold(k)))),via:''})).filter(x=>x.s<=max)}
@@ -227,6 +231,7 @@ function combo(q,box,{find,row,none,take,key,see}){let hits=[],cur=0;
 let byType=false;
 // Typing the mark a word already has keeps it. Only the buttons take an answer away.
 function choose(id,keys){const w=W[at],v=S.a[w.id];$('q').value='';$('q').blur();byType=keys;
+  if(id==='maqaf'){maqafIt(true);if(keys)$('q').focus();return}
   if(ST[id]){if(!v||bare(v)!==ST[id]){asking=false;put(ST[id])}if(keys){nextOpen();$('q').focus()}else on(w,180)}
   else if(v&&judged(v)&&joint(marks(v)).includes(id)&&(marks(v).length===1||$('two').checked)){asking=lets(w).includes('-');draw()}
   else pick(id);
@@ -235,7 +240,7 @@ const toTop=()=>{if(innerWidth<900)setTimeout(()=>scrollTo(0,document.querySelec
 const busyAs=(q,c)=>{q.addEventListener('focus',()=>{$('app').classList.add(c);toTop()});q.addEventListener('blur',()=>$('app').classList.remove(c))};
 busyAs($('q'),'typing');busyAs($('lq'),'lettering');
 combo($('q'),$('sug'),{find,row:h=>[h.o.g,h.o.n,h.via&&'also called '+h.via],none:'No mark by that name. Try another spelling, or use the buttons.',take:(h,keys)=>choose(h.o.id,keys),
-  key(k,empty){if(!empty)return;if(k==='Escape'){byType=false;$('q').blur()}else if(k==='ArrowLeft')go(at-1);else if(k==='ArrowRight')go(at+1);else return;return 1}});
+  key(k,empty){if(!empty)return;if(k==='Escape'){byType=false;$('q').blur()}else if(k==='ArrowLeft')go(at-1);else if(k==='ArrowRight')go(at+1);else if(k==='-'||k==='־')maqafIt();else return;return 1}});
 // The letter box. A number still picks the letter at that place, and 0 or ? is Not sure. / goes back to the marks.
 const typedLetter=x=>{$('lq').value='';$('lq').blur();letter(x)};
 combo($('lq'),$('lsug'),{find:findLetter,row:h=>[h.c,h.n,'letter '+(h.at+1)],none:'That letter isn’t in this word.',take:h=>typedLetter(h.i),see:h=>[...$('word').children].forEach((b,i)=>b.classList.toggle('hit',h?.at===i)),
@@ -250,7 +255,7 @@ $('pic').addEventListener('wheel',e=>{e.preventDefault();turned+=Math.max(-20,Ma
 $('two').onchange=draw;
 $('prev').onclick=()=>go(at-1);$('next').onclick=()=>go(at+1);$('skip').onclick=nextOpen;
 addEventListener('keydown',e=>{if(!begun||$('work').hidden||e.metaKey||e.ctrlKey||e.altKey||e.target.closest('input[type=text],input[type=range]'))return;if(e.key==='/'){$('q').focus();return e.preventDefault()}const k=e.key.toUpperCase(),m=M.find(x=>x[3]&&x[3]===(k==='7'?'6':k));
-  if(asking&&k>='1'&&k<='9'){const g=glyphs(W[at])[k-1];if(g)letter(g.i)}else if(asking&&(k==='0'||k==='?'))letter('?');else if(m){byType=false;pick(m[0])}else if(k==='0')state('none');else if(k==='U')state('unclear');else if(k==='W')state('crop');else if(k==='E')flagIt();else if(k==='ARROWLEFT')go(at-1);else if(k==='ARROWRIGHT')go(at+1);else return;e.preventDefault()});
+  if(asking&&k>='1'&&k<='9'){const g=glyphs(W[at])[k-1];if(g)letter(g.i)}else if(asking&&(k==='0'||k==='?'))letter('?');else if(m){byType=false;pick(m[0])}else if(k==='0')state('none');else if(k==='U')state('unclear');else if(k==='W')state('crop');else if(k==='E')flagIt();else if(k==='-'||k==='־')maqafIt();else if(k==='ARROWLEFT')go(at-1);else if(k==='ARROWRIGHT')go(at+1);else return;e.preventDefault()});
 function begin(){if(begun||!ready0||!S.name)return;begun=true;local();$('who').hidden=true;$('work').hidden=$('stage').hidden=$('nav').hidden=$('more').hidden=false;$('app').className='on';order();go(place());flush()}
 $('who').onsubmit=e=>{e.preventDefault();const n=$('name').value.trim();if(!n)return;S.name=n;$('begin').textContent='Loading words';begin()};
 $('mine').onclick=async()=>{const l=location.origin+location.pathname+'#'+S.rid;try{await navigator.clipboard.writeText(l);$('copied').textContent='Copied. Open it on the other device.'}catch(e){const c=$('link');c.hidden=false;c.value=l;c.select();$('copied').textContent='Copy the link below.'}};
