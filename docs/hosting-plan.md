@@ -1,5 +1,7 @@
 # Hosting plan
 
+> **This plan is for the original editor**, which is switched off for now. taam.im currently serves the review site on Cloudflare, described in [`taamim-reader/review-site/`](../taamim-reader/review-site/README.md).
+
 ## Chosen deployment model
 
 Deploy the public web application to Vercel and keep the Mac mini as a private, outbound-only worker for OCR, imports, alignment, and recovery backups. This separates low-latency public traffic from long-running, storage-heavy processing.

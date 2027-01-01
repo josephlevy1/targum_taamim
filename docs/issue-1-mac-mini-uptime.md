@@ -1,5 +1,7 @@
 # Issue #1 Mac Mini Uptime Runbook
 
+> **Not in use now.** taam.im serves the review site on Cloudflare, and the editor is switched off on the Mac mini. Ask Joseph before running these steps.
+
 This runbook hardens the local Mac mini for always-on hosting of `taam.im`.
 
 ## One-time setup

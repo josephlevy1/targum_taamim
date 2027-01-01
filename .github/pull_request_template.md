@@ -1,43 +1,21 @@
-## Linked Issues
-- Parent Epic: #
-- Child Issue: #
-
-## Scope
-- 
+## What changed and why
+-
 
 ## Acceptance Criteria Checklist
 - [ ] Criterion 1:
 - [ ] Criterion 2:
-- [ ] Criterion 3:
 
-## Source Priority Coverage
-- [ ] P1
-- [ ] P2
-- [ ] P3
-- [ ] P4
-- [ ] P5
-- [ ] P6
-- [ ] P7
-- [ ] P8
-- [ ] P9
-- [ ] P10
-- [ ] P11
-- [ ] P12
-
-## Data Integrity and Migration Notes
-- Schema changes:
-- Backfill/migration behavior:
-- Rollback notes:
+## Migration / Data Notes
+- Database or saved-answer changes (write "none" if there are none):
+- How to undo it:
 
 ## Test Evidence
-- [ ] `pnpm typecheck`
-- [ ] `pnpm test`
-- [ ] Targeted tests:
-- [ ] Manual validation notes:
+- [ ] Original editor: `pnpm typecheck` and `pnpm test`
+- [ ] Review site or model: tests run, and their results:
+- [ ] Checked by hand:
 
-## Review Checklist (Required)
-- [ ] Acceptance criteria matched to evidence.
-- [ ] No regressions to ṭeʻamim flow.
-- [ ] Raw vs normalized text separation preserved.
-- [ ] Selection/cascade reason codes persisted where applicable.
-- [ ] Performance impact reviewed.
+## Before merging
+- [ ] No manuscript photos, cropped letters, reviewers' names or answers, private links, keys, or `key.json`.
+- [ ] No saved answer is removed or changed.
+- [ ] Test pages stay out of training.
+- [ ] `taamim-reader/README.md` still matches, if the status, rules or setup changed.
