@@ -12,7 +12,7 @@ Targum Onqelos (the Aramaic Tora translation) was sung with ṭeʻamim, but few 
 | --- | --- |
 | Review site at [taam.im](https://taam.im) | Live. People mark what they see on Aramaic words, and can flag a possible manuscript error or leave a comment. It is still being changed. |
 | Model that reads marks | Works on Hebrew: the best run reads 94.6% of words exactly right on unseen pages. |
-| Accuracy on **Aramaic** | **Not measured yet.** It needs the reviewers' answers. Don't quote the Hebrew figure for Aramaic. |
+| Accuracy on **Aramaic** | **Not measured yet.** The script is ready (`model/aramaic-accuracy/`), and needs the reviewers' answers. Don't quote the Hebrew figure for Aramaic. |
 | Original Taam.im editor (`apps/`, `packages/`) | Switched off at taam.im for now, to be brought back later. Nothing was deleted. |
 | Model readings going into the editor | Not built. |
 
@@ -121,6 +121,7 @@ In the review data, `MERKHA` means "merkha, meteg or silluq, not told apart", an
 | `taamim-reader/model/vatican-19/` | Finding Targum words in Vat.ebr.19 |
 | `taamim-reader/model/targum-patterns/` | The counts of how Targum marks relate to the Hebrew ones |
 | `taamim-reader/model/hebrew-hint/` | The step that uses the Hebrew verse to help with unclear Targum marks |
+| `taamim-reader/model/aramaic-accuracy/` | The script that compares the model with reviewers' answers, and reviewers with each other |
 | `taamim-reader/model/mac-mini/` | **Newest training runs**, with the best weights (`taam448/bm_mwide.pt`, 94.6%), all results, and the Leningrad Codex scripts. Weights trained on Leningrad photos are left out, because the rights to those photos aren't settled. |
 | `apps/`, `packages/`, `config/` | The original Taam.im editor. See the repo's main `README.md`. |
 
@@ -189,7 +190,7 @@ Order: `fulltext.py` (joins the texts), `prep.py` (lines and rough letters), `pa
 ## Good open tasks
 
 1. **Make the model run from a clean copy:** one settings file for folders, one list of Python packages, and a script that downloads the photos and texts.
-2. **Write the Aramaic accuracy script.** It should compare model readings with reviewers' answers, report how often reviewers agree with each other, and treat `MERKHA`, `MERKHA_ONLY` and `METEG` as one class, and `PASHTA`, `QADMA` and `QADMA_AZLA` as another. Build it with made-up answers. Real ones come from Joseph, and none may be dropped.
+2. **Measure the Aramaic accuracy.** The script is written and tested with made-up answers. It now needs a run on the real ones, by someone who isn't reviewing words. See `model/aramaic-accuracy/`.
 3. **Find out why reḇiyaʻ is missed** (84% found). Is it the cutting, the labels, or faint dots?
 4. **Keep meteg in the original editor.** Its text reader (`packages/core/src/unicode.ts`) drops meteg and silluq (U+05BD). Ask Joseph before changing saved data.
 5. **Repeat the pattern counts on Vat.ebr.19**, to see whether a second scribe does the same.

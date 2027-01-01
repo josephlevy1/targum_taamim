@@ -9,6 +9,9 @@ crops*/
 key.json
 sheet_key.json
 answers*.json*
+review*.json
+hint448.json
+hint19.json
 tokens.json
 last-run.json
 .dev.vars
