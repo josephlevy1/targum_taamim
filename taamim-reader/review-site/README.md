@@ -34,6 +34,10 @@ Only Joseph's side can do this: it needs their Cloudflare account. A push or mer
 - `letters` = which letter each mark is on, by its place in the word counted from 0, joined by `+` in the same order as the marks. `?` = not sure, `-` or empty = not said. It always follows the printed spelling (`t` in `words.json`), which can differ from the scribe's, even where the site shows corrected letters (see below).
 - Flags and comments are kept apart from answers, in the table `notes`: one row per person and word, with `flag` (possible manuscript error, 0 or 1) and `comment` (up to 100 characters). A word can have a note and no answer.
 
+## Shading
+
+The photo is shaded outside the word. "Turn shading off" removes the shading and the outline, and a bar under the photo shows where the word is. The choice is kept in that browser only, and isn't saved with answers.
+
 ## The words
 
 - `w001`-`w200`: test words, Vat.ebr.448. `w201`-`w1000`: training words from the same pages.
