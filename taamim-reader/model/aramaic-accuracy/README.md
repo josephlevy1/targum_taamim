@@ -32,6 +32,7 @@ Never commit these files. Git ignores them under the names used here. The report
 - **Likely range:** where the true share probably lies (95%), given how many words have been answered.
 - **Reviewers with each other:** on words that two or more people answered, how often all agree, how often two of them agree, and Krippendorff's alpha ("Beyond chance"), which allows for lucky agreement.
 - **The model beside a person:** on the same words, how often two people agree and how often the model agrees with a person. If these are close, the model is about as consistent as a reviewer.
+- **Words with a maqqaf:** how many "no mark" answers are on a word joined to the next one, which needs no mark of its own, and how many are not, where the scribe may have left the mark out. This changes none of the other figures. It shows only once someone has noted a maqqaf.
 - **The Hebrew hint:** how many words it put right and how many it spoiled, with the picture-only reading always shown beside it.
 
 ## Rules it follows

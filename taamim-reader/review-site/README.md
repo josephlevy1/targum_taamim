@@ -33,7 +33,8 @@ Only Joseph's side can do this: it needs their Cloudflare account. A push or mer
 - The box "Type a letter" does the same for the letter the mark is on. After a mark is typed, the cursor moves there by itself. It lists only the letters in the word, by name (`AB` in `public/index.html`), Hebrew letter or number, and stores the same `letters` value as clicking the letter.
 - `SHALSHELET`, `MERKHA_KEFULA` and `QARNEY_PARA` had no button before that time, and were recorded as `OTHER`.
 - `letters` = which letter each mark is on, by its place in the word counted from 0, joined by `+` in the same order as the marks. `?` = not sure, `-` or empty = not said. It always follows the printed spelling (`t` in `words.json`), which can differ from the scribe's, even where the site shows corrected letters (see below).
-- Flags and comments are kept apart from answers, in the table `notes`: one row per person and word, with `flag` (possible manuscript error, 0 or 1) and `comment` (up to 100 characters). A word can have a note and no answer.
+- Flags, comments and maqqafs are kept apart from answers, in the table `notes`: one row per person and word, with `flag` (possible manuscript error, 0 or 1), `comment` (up to 100 characters) and `maqaf` (the person sees a maqqaf after the word, 0 or 1). A word can have a note and no answer.
+- **Maqqaf** is not a mark in the answer. A word joined to the next one usually has no ṭaʻam of its own, and `NONE` is still the right answer for it. It can also carry a mark and a maqqaf. `maqaf` 0 means "not said", not "no maqqaf": the button did not exist at first, and nobody is asked about it. In the downloads it is the last item of each note, and a field in `answers.jsonl`. On the page it can be clicked, typed by name, or switched with the `-` key.
 
 ## Shading
 
