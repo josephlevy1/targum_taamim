@@ -6,7 +6,7 @@ Target host: dedicated Apple Silicon M1 Mac Mini with 8GB RAM.
 - Batch size: 50 pages per witness run.
 - OCR workers: 2 max.
 - Split/remap workers: 2 max.
-- Ta'am alignment workers: 2 max.
+- Ṭaʻam alignment workers: 2 max.
 - Image fallback workers: 1 max.
 - Global heavy job cap: 3.
 

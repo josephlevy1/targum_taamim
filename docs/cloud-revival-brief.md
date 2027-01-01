@@ -1,10 +1,10 @@
-# Revive Taamim in the cloud
+# Revive Ṭeʻamim in the cloud
 
 Brief written 2026-12-30. Builds on [hosting-plan.md](hosting-plan.md).
 
 ## Goal
 
-Get the Taamim web app (`taam.im`) running fully in the cloud.
+Get the Ṭeʻamim web app (`taam.im`) running fully in the cloud.
 
 ## Start here (read-only)
 

@@ -12,7 +12,7 @@
 
 
 ### Goal
-Add new queues separate from ta’am queues:
+Add new queues separate from ṭaʻam queues:
 - [ ] Low text confidence
 - [ ] Disagreement
 - [ ] Unavailable/partial scans
@@ -35,6 +35,6 @@ Add new queues separate from ta’am queues:
 ## Review Checklist (Required)
 - [ ] Acceptance criteria matched to evidence.
 - [ ] Raw vs normalized text separation preserved.
-- [ ] No ta'amim workflow regression.
+- [ ] No ṭeʻamim workflow regression.
 - [ ] Source-priority gate respected.
 - [ ] Performance impact reviewed.

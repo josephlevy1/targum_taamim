@@ -85,7 +85,7 @@ export default function ManuscriptsMonitoringPage() {
     const items: string[] = [];
     if (summary.queues.textLowConfidence > 0) items.push(`Low text confidence queue: ${summary.queues.textLowConfidence}`);
     if (summary.queues.remapAmbiguous > 0) items.push(`Remap ambiguous queue: ${summary.queues.remapAmbiguous}`);
-    if (summary.jobs.taamFailed > 0) items.push(`Failed ta'am jobs: ${summary.jobs.taamFailed}`);
+    if (summary.jobs.taamFailed > 0) items.push(`Failed ṭaʻam jobs: ${summary.jobs.taamFailed}`);
     return items;
   }, [summary]);
 
@@ -107,7 +107,7 @@ export default function ManuscriptsMonitoringPage() {
         <div className="small">CPU: {Number((system?.telemetry as any)?.cpuPct ?? 0).toFixed(1)}%</div>
         <div className="small">Throttle: {String((system?.telemetry as any)?.throttleState ?? "unknown")}</div>
         <div className="small">
-          Worker limits: OCR {Number((system?.telemetry as any)?.limits?.ocrWorkers ?? 0)}, split/remap {Number((system?.telemetry as any)?.limits?.splitRemapWorkers ?? 0)}, ta'am {Number((system?.telemetry as any)?.limits?.taamAlignWorkers ?? 0)}
+          Worker limits: OCR {Number((system?.telemetry as any)?.limits?.ocrWorkers ?? 0)}, split/remap {Number((system?.telemetry as any)?.limits?.splitRemapWorkers ?? 0)}, ṭaʻam {Number((system?.telemetry as any)?.limits?.taamAlignWorkers ?? 0)}
         </div>
       </section>
 
@@ -164,12 +164,12 @@ export default function ManuscriptsMonitoringPage() {
 
       <section className="panel">
         <h3>Job Table</h3>
-        <div className="small">Ta'am jobs: queued {summary?.jobs.taamQueued ?? 0}, running {summary?.jobs.taamRunning ?? 0}, failed {summary?.jobs.taamFailed ?? 0}, completed {summary?.jobs.taamCompleted ?? 0}</div>
+        <div className="small">Ṭaʻam jobs: queued {summary?.jobs.taamQueued ?? 0}, running {summary?.jobs.taamRunning ?? 0}, failed {summary?.jobs.taamFailed ?? 0}, completed {summary?.jobs.taamCompleted ?? 0}</div>
         <h4>OCR Jobs</h4>
         {(jobs?.ocr ?? []).slice(0, 20).map((job) => (
           <div className="small" key={job.id}>{job.createdAt} | {job.status} | attempts {job.attempts} | {job.regionId}</div>
         ))}
-        <h4>Ta'am Jobs</h4>
+        <h4>Ṭaʻam Jobs</h4>
         {(jobs?.taam ?? []).slice(0, 20).map((job) => (
           <div className="small" key={job.id}>{job.createdAt} | {job.kind} | {job.status} | attempts {job.attempts}</div>
         ))}

@@ -32,6 +32,6 @@ Create `PageRegion` rectangles on a page and save bbox.
 ## Review Checklist (Required)
 - [ ] Acceptance criteria matched to evidence.
 - [ ] Raw vs normalized text separation preserved.
-- [ ] No ta'amim workflow regression.
+- [ ] No ṭeʻamim workflow regression.
 - [ ] Source-priority gate respected.
 - [ ] Performance impact reviewed.

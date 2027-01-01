@@ -61,5 +61,5 @@
 - Track:
   - per-witness stage status
   - queue health (`low_confidence`, `disagreement`, `unavailable_partial`, remap ambiguous)
-  - OCR and ta'am alignment job states
+  - OCR and ṭaʻam alignment job states
   - system telemetry (`rss_mb`, `cpu_pct`, `queue_depth`, `throttle_state`)

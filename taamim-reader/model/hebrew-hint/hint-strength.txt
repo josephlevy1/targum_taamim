@@ -1,0 +1,20 @@
+learn on 8843 words; strength on 32 other pages
+clear words used as known answers 831
+damage 1 mean sureness 0.79 ink only right 0.893
+  A1 S0.25 right 0.927 with letter 0.923 | changed 29 fixed 28 broke 0 | where the Targum mark differs from the Hebrew (93): ink 0.91 hint 0.91
+  A1 S0.5 right 0.959 with letter 0.957 | changed 57 fixed 55 broke 0 | where the Targum mark differs from the Hebrew (93): ink 0.91 hint 0.92
+  A1 S0.75 right 0.960 with letter 0.958 | changed 76 fixed 63 broke 7 | where the Targum mark differs from the Hebrew (93): ink 0.91 hint 0.84
+  A1 S1 right 0.958 with letter 0.955 | changed 84 fixed 65 broke 11 | where the Targum mark differs from the Hebrew (93): ink 0.91 hint 0.82
+  A1 S1.4 right 0.933 with letter 0.930 | changed 104 fixed 62 broke 29 | where the Targum mark differs from the Hebrew (93): ink 0.91 hint 0.73
+damage 2 mean sureness 0.64 ink only right 0.554
+  A1 S0.25 right 0.684 with letter 0.679 | changed 123 fixed 108 broke 0 | where the Targum mark differs from the Hebrew (93): ink 0.63 hint 0.67
+  A1 S0.5 right 0.845 with letter 0.841 | changed 269 fixed 247 broke 5 | where the Targum mark differs from the Hebrew (93): ink 0.63 hint 0.63
+  A1 S0.75 right 0.898 with letter 0.894 | changed 329 fixed 297 broke 11 | where the Targum mark differs from the Hebrew (93): ink 0.63 hint 0.58
+  A1 S1 right 0.898 with letter 0.892 | changed 349 fixed 302 broke 16 | where the Targum mark differs from the Hebrew (93): ink 0.63 hint 0.53
+  A1 S1.4 right 0.856 with letter 0.850 | changed 387 fixed 293 broke 42 | where the Targum mark differs from the Hebrew (93): ink 0.63 hint 0.33
+damage 3 mean sureness 0.61 ink only right 0.288
+  A1 S0.25 right 0.389 with letter 0.387 | changed 96 fixed 84 broke 0 | where the Targum mark differs from the Hebrew (93): ink 0.45 hint 0.47
+  A1 S0.5 right 0.663 with letter 0.655 | changed 334 fixed 313 broke 1 | where the Targum mark differs from the Hebrew (93): ink 0.45 hint 0.48
+  A1 S0.75 right 0.871 with letter 0.850 | changed 515 fixed 489 broke 4 | where the Targum mark differs from the Hebrew (93): ink 0.45 hint 0.44
+  A1 S1 right 0.872 with letter 0.853 | changed 587 fixed 508 broke 22 | where the Targum mark differs from the Hebrew (93): ink 0.45 hint 0.25
+  A1 S1.4 right 0.833 with letter 0.818 | changed 614 fixed 490 broke 37 | where the Targum mark differs from the Hebrew (93): ink 0.45 hint 0.14

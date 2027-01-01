@@ -85,7 +85,7 @@ for issue in $(seq 5 37); do
     echo "## Review Checklist (Required)"
     echo "- [ ] Acceptance criteria matched to evidence."
     echo "- [ ] Raw vs normalized text separation preserved."
-    echo "- [ ] No ta'amim workflow regression."
+    echo "- [ ] No ṭeʻamim workflow regression."
     echo "- [ ] Source-priority gate respected."
     echo "- [ ] Performance impact reviewed."
   } >"$out_file"
