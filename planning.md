@@ -1,5 +1,7 @@
 # Codex Planning & Build Prompt — taam.im Manuscript Import + Confidence Cascade
 
+> **Older plan (February 2026), kept for reference.** It covers the original editor's manuscript import. The current direction is in [`README.md`](README.md), and the current rules are in [`taamim-reader/README.md`](taamim-reader/README.md).
+
 ## Role
 You are a senior engineer building a production-grade ingestion + alignment pipeline for scanned manuscript witnesses into an existing local web app (taam.im). The app already supports:
 - Hebrew verse (read-only)
