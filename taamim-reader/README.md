@@ -35,9 +35,9 @@ These are in the source list (`apps/web/lib/book-sources.ts`), but the model has
 
 | Manuscript | What it holds | Marks on the Targum | Photos |
 | --- | --- | --- | --- |
-| [Vat.ebr.14](https://digi.vatlib.it/view/MSS_Vat.ebr.14) | The Torah, each verse followed by Onkelos, in three columns. France, 1239. | Yes: in the Vatican catalogue, and seen on folio 14r | Vatican Library, same terms as Vat.ebr.448 |
-| [Rösel Bible](https://www.masoretica.org/?book=Genesis&chapter=1&layer=targum&manuscript=roesel&targum=onkelos&verse=1), Berlin Ms. or. fol. 1 (Torah volume) | The Torah, each verse followed by Onkelos, in three columns. Ashkenaz, 14th century, with the pointing finished in 1455. | Yes: seen on folio 29r | Berlin State Library, listed by Masoretica as public domain |
-| [Paris Hébreu 75](https://gallica.bnf.fr/ark:/12148/btv1b9002990f) | Onkelos and the Targum of the Prophets. The catalogue entry mentions no Hebrew text, and some leaves of Genesis are missing. | **Not confirmed.** Zotenberg's 1866 catalogue mentions vowel points but not ta'amim. | Gallica, not opened yet |
+| [Vat.ebr.14](https://digi.vatlib.it/view/MSS_Vat.ebr.14) | The Torah, each verse followed by Onqelos, in three columns. France, 1239. | Yes: in the Vatican catalogue, and seen on folio 14r | Vatican Library, same terms as Vat.ebr.448 |
+| [Rösel Bible](https://www.masoretica.org/?book=Genesis&chapter=1&layer=targum&manuscript=roesel&targum=onkelos&verse=1), Berlin Ms. or. fol. 1 (Torah volume) | The Torah, each verse followed by Onqelos, in three columns. Ashkenaz, 14th century, with the pointing finished in 1455. | Yes: seen on folio 29r | Berlin State Library, listed by Masoretica as public domain |
+| [Paris Hébreu 75](https://gallica.bnf.fr/ark:/12148/btv1b9002990f) | Onqelos and the Targum of the Prophets. The catalogue entry mentions no Hebrew text, and some leaves of Genesis are missing. | **Not confirmed.** Zotenberg's 1866 catalogue mentions vowel points but not ṭeʻamim. | Gallica, not opened yet |
 
 In the first two, the marks on the Hebrew verses could label letters for free, as in step 4 above. Paris Hébreu 75 may have no Hebrew to do that with.
 
