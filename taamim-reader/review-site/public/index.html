@@ -111,10 +111,11 @@ let SRC={};const bk=w=>w.b?SRC.books[w.b]:SRC;const url=w=>`${bk(w).base}${bk(w)
 const box=w=>w.g.split(',').map(Number);
 function wideBox(w){const[x,y,a,b]=box(w),[pw,ph]=bk(w).sizes[w.p],k=Math.min(3.6,pw/a,ph/b),W=Math.round(a*k),H=Math.round(b*k),c=(v,m)=>Math.round(Math.max(0,Math.min(m,v)));return[c(x+a/2-W/2,pw-W),c(y+b/2-H/2,ph-H),W,H]}
 const wideUrl=w=>`${bk(w).base}${bk(w).pages[w.p]}/${wideBox(w)}/1280,/0/default.jpg`;
+// The outline fades as the view widens and is gone from halfway on, so it doesn't cover the text next to the word. The dimming stays.
 function view(){const w=W[at];if(!w)return;const z=+$('zoom').value/100,g=box(w),v=wideBox(w),s=((v[2]/g[2])**z-1)/((v[2]/g[2]-1)||1),V=g.map((x,i)=>x+(v[i]-x)*s);
   const lay=(e,b)=>{e.style.left=(b[0]-V[0])/V[2]*100+'%';e.style.top=(b[1]-V[1])/V[3]*100+'%';e.style.width=b[2]/V[2]*100+'%';e.style.height=b[3]/V[3]*100+'%'};
   $('pic').style.setProperty('--ar',g[2]/g[3]);lay($('img'),g);lay($('wide'),v);const l=Math.max(0,w.l-2),r=Math.min(100,w.r+2);lay($('sel'),[g[0]+g[2]*l/100,g[1],g[2]*(r-l)/100,g[3]]);
-  $('sel').style.boxShadow=`0 0 0 ${z?2:0}px #e9a48d,0 0 0 3000px rgba(44,26,16,${.55-.35*Math.min(1,z*2)})`;
+  $('sel').style.boxShadow=`0 0 0 ${z?2:0}px rgba(233,164,141,${Math.max(0,1-z*2)}),0 0 0 3000px rgba(44,26,16,${.55-.35*Math.min(1,z*2)})`;
   const e=$('wide');if(z&&e.dataset.w!==w.id){e.dataset.w=w.id;e.src=wideUrl(w)}e.hidden=e.dataset.w!==w.id}
 const bare=v=>v.replace('*',''),marks=v=>{v=bare(v);return v==='NONE'?[]:v.split('+')},judged=v=>!!v&&!['UNCLEAR','CROP'].includes(bare(v));
 const say=l=>l.length?l.map(x=>nm[x]||x).join(' and '):'no mark';
