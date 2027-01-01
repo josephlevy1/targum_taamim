@@ -1,7 +1,7 @@
 """Which letter of an Aramaic word a mark can belong to. The reasons and the figures are in README.md.
 
     from rules import check
-    check('עֶדְרִין', 'MAHAPAKH', 3)   ->  Flag(level='misplaced', letter=2, ...)   the yod can't carry it, the resh can
+    check('מַלְכִין', 'MAHAPAKH', 3)   ->  Flag(level='misplaced', letter=2, ...)   the yod can't carry it, the kaf can
 
 Words are given with their vowels, and letters are counted from 0, as on the review site.
 A flag is only ever a question for a person. Nothing here changes a reading or an answer.

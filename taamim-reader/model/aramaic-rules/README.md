@@ -16,8 +16,8 @@ It began with Elliot's rule (December 31, 2026): *the accent is on the first let
 
 So these can't carry a stress mark:
 
-- a silent yod, vav, he or alef: the yod of עֶדְרִין, the vav of עֲלוֹהִי
-- a letter that only closes a syllable: the nun of עֶדְרִין
+- a silent yod, vav, he or alef: the yod of מַלְכִין, the vav of עֲלוֹהִי
+- a letter that only closes a syllable: the nun of מַלְכִין
 - a letter with only a shewa or ḥaṭaf: the tav of תְּלָתָא. The stress is on the lamed or the second tav.
 - "and" when it is read u-: וּמַן
 
@@ -37,7 +37,7 @@ So when a mark seems to be on a letter that can't carry it, look at the letter t
 | Last letter | Qadma of the pashṭa kind (`PASHTA`), Talsa Up (`TELISHA_QETANA`), Segolta (`SEGOL`), Zarqa (`ZARQA`) |
 | First letter | Talsa Down (`TELISHA_GEDOLA`), Yetiḇ (`YETIV`) |
 
-- Elliot's example is אלהיה in Genesis 28:13: the mark is at the very end, on the fifth letter, while the stress is on the third.
+- An example is מַלְכִין֙ in Ezra 4:15 (Leningrad text): the mark is at the very end, on the fifth letter, while the stressed syllable opens on the third.
 - On 56 pages of Targum, the picture model found 248 of 251 marks of the pashṭa kind on the last letter.
 - The other qadma (code `QADMA`) looks the same but stands on the stressed letter. The place is the way to tell them apart.
 - A pashṭa can be written twice, once on the stress and once at the end.
@@ -87,7 +87,7 @@ A flag is `misplaced` (the letter can't carry this mark) or `unusual` (it can, b
 
 - **The model already learns the drift.** It trains on Hebrew letters labelled with the letter a mark *belongs to*, so a drifted mark is part of what it sees. It does not know syllables.
 - **The Hebrew hint** uses the stressed syllable in the same way, but only for unclear pictures.
-- **A reviewer's letter should mean the same thing as the model's:** the letter the mark belongs to. That is the resh in עדרין, not the yod, and the last letter for a pashṭa.
+- **A reviewer's letter should mean the same thing as the model's:** the letter the mark belongs to. That is the kaf in מלכין, not the yod, and the last letter for a pashṭa.
 - **The main score does not use the letter.** Which letter is reported on a line of its own. If some people answer by the nearest ink and others by the letter it belongs to, that line looks worse than it is.
 - **Saved answers stay as they are.**
 

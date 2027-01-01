@@ -5,16 +5,16 @@ from rules import check, parse, stress, syllables
 
 
 class Rules(unittest.TestCase):
-    def test_elliots_examples(self):
-        f = check('עֶדְרִין', 'MAHAPAKH', 3)                          # Genesis 29:2: the ink is under the yod
-        self.assertEqual((f.level, f.letter), ('misplaced', 2))       # it belongs to the resh
-        self.assertIsNone(check('עֶדְרִין', 'MAHAPAKH', 2))
-        for letter in (4, 2):                                         # Genesis 28:13: a qadma at the end, for a stress on the third letter
-            self.assertIsNone(check('אֱלָהֵיהּ', 'QADMA_AZLA', letter))
-        self.assertEqual(check('אֱלָהֵיהּ', 'MUNAH', 4).letter, 2)     # other marks are not written at the end
+    def test_drift_and_fixed_place(self):
+        f = check('מַלְכִין', 'MAHAPAKH', 3)                          # the ink is under the yod
+        self.assertEqual((f.level, f.letter), ('misplaced', 2))       # it belongs to the kaf
+        self.assertIsNone(check('מַלְכִין', 'MAHAPAKH', 2))
+        for letter in (4, 2):                                         # as in Ezra 4:15: a qadma at the end, for a stress on the third letter
+            self.assertIsNone(check('מַלְכִין', 'QADMA_AZLA', letter))
+        self.assertEqual(check('מַלְכִין', 'MUNAH', 4).letter, 2)     # other marks are not written at the end
 
     def test_syllables(self):
-        for word, want in [('עֶדְרִין', [0, 2]), ('תְּלָתָא', [1, 2]), ('עֲלוֹהִי', [1, 3]), ('מַלְכוּתָא', [0, 2, 4]), ('וּבָתַר', [0, 1, 2]), ('רוּחַ', [0]), ('נֹחַ', [0]), ('קְצוֹ', [1]), ('עָוֹן', [0, 1])]:
+        for word, want in [('מַלְכִין', [0, 2]), ('תְּלָתָא', [1, 2]), ('עֲלוֹהִי', [1, 3]), ('מַלְכוּתָא', [0, 2, 4]), ('וּבָתַר', [0, 1, 2]), ('רוּחַ', [0]), ('נֹחַ', [0]), ('קְצוֹ', [1]), ('עָוֹן', [0, 1])]:
             self.assertEqual(syllables(word), want, word)
 
     def test_stress(self):
