@@ -156,6 +156,7 @@ function jot(w,x){const o=S.n[w.id]||{f:0,c:''},n={...o,...x};if(n.f===o.f&&n.c=
 function notes(){const n=S.n[W[at].id]||{f:0,c:''},c=$('comment');$('flag').setAttribute('aria-pressed',!!n.f);$('maqaf').setAttribute('aria-pressed',!!n.m);if(document.activeElement!==c)c.value=n.c;$('left').textContent=c.value?100-c.value.length:''}
 let jotT=0,typed=null;const keep=()=>{clearTimeout(jotT);const w=typed;typed=null;if(w)jot(w,{c:$('comment').value.trim()})};
 const joined=w=>!!S.n[w.id]?.m,maqafIt=(m=!joined(W[at]))=>{jot(W[at],{m:m?1:0});draw()};
+$('maqaf').onclick=()=>maqafIt();
 const flagIt=()=>{const w=W[at];jot(w,{f:S.n[w.id]?.f?0:1})};
 const lets=w=>{const v=S.a[w.id],n=v&&judged(v)?marks(v).length:0,l=(S.l[w.id]||'').split('+');return Array.from({length:n},(_,i)=>l[i]||'-')};
 function pick(m){const w=W[at],v=S.a[w.id],cur=v&&judged(v)?marks(v):[],l=lets(w),i=joint(cur).indexOf(m);
@@ -213,8 +214,13 @@ $('q').onkeydown=e=>{if(e.isComposing||e.metaKey||e.ctrlKey||e.altKey)return;con
   else if(k==='Escape'){if(empty){byType=false;$('q').blur()}else{$('q').value='';suggest()}}
   else if(empty&&k==='ArrowLeft')go(at-1);else if(empty&&k==='ArrowRight')go(at+1);else if(empty&&(k==='-'||k==='־'))maqafIt();
   else return;e.preventDefault()};
-$('flag').onclick=flagIt;$('maqaf').onclick=()=>maqafIt();$('comment').oninput=()=>{typed=W[at];$('left').textContent=100-$('comment').value.length;clearTimeout(jotT);jotT=setTimeout(keep,700)};$('comment').onchange=keep;$('comment').onkeydown=e=>{if(e.key==='Enter')$('comment').blur()};addEventListener('pagehide',keep);
-$('unsure').onclick=()=>letter('?');$('zoom').oninput=view;$('two').onchange=draw;
+$('flag').onclick=flagIt;$('comment').oninput=()=>{typed=W[at];$('left').textContent=100-$('comment').value.length;clearTimeout(jotT);jotT=setTimeout(keep,700)};$('comment').onchange=keep;$('comment').onkeydown=e=>{if(e.key==='Enter')$('comment').blur()};addEventListener('pagehide',keep);
+$('unsure').onclick=()=>letter('?');$('zoom').oninput=view;
+// The mouse wheel over the photo moves the slider: up zooms in, down zooms out. A trackpad pinch arrives as Ctrl + wheel, in smaller steps.
+// Small steps add up in turned, because the slider holds whole numbers. One event moves it 20 at most.
+let turned=0;
+$('pic').addEventListener('wheel',e=>{e.preventDefault();turned+=Math.max(-20,Math.min(20,e.deltaY*[1,33,300][e.deltaMode]*(e.ctrlKey?1:.2)));const n=Math.trunc(turned);if(!n)return;turned-=n;$('zoom').value=+$('zoom').value+n;view()},{passive:false});
+$('two').onchange=draw;
 $('prev').onclick=()=>go(at-1);$('next').onclick=()=>go(at+1);$('skip').onclick=nextOpen;
 addEventListener('keydown',e=>{if(!begun||$('work').hidden||e.metaKey||e.ctrlKey||e.altKey||e.target.closest('input[type=text],input[type=range]'))return;if(e.key==='/'){$('q').focus();return e.preventDefault()}const k=e.key.toUpperCase(),m=M.find(x=>x[3]&&x[3]===(k==='7'?'6':k));
   if(asking&&k>='1'&&k<='9'){const g=glyphs(W[at])[k-1];if(g)letter(g.i)}else if(asking&&(k==='0'||k==='?'))letter('?');else if(m){byType=false;pick(m[0])}else if(k==='0')state('none');else if(k==='U')state('unclear');else if(k==='W')state('crop');else if(k==='E')flagIt();else if(k==='-'||k==='־')maqafIt();else if(k==='ARROWLEFT')go(at-1);else if(k==='ARROWRIGHT')go(at+1);else return;e.preventDefault()});
