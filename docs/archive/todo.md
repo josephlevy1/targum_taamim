@@ -1,6 +1,6 @@
 # Manuscript Import Remaining Work TODO
 
-> **Older task list (February 2026), kept for reference.** Current open tasks are in [`taamim-reader/README.md`](taamim-reader/README.md#good-open-tasks).
+> **Older task list (February 2026), kept for reference.** Current open tasks are in [`taamim-reader/README.md`](../../taamim-reader/README.md#good-open-tasks).
 
 Status date: 2026-02-20
 

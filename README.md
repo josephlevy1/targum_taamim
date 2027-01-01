@@ -37,7 +37,7 @@ Next: collect enough answers to measure the Aramaic accuracy, then decide whethe
 | `taamim-reader/model/` | The code that finds, cuts and reads the marks |
 | `apps/`, `packages/`, `config/`, `scripts/` | The original editor. See [`docs/editor.md`](docs/editor.md). |
 | `data/` | Imported texts and older page scans used by the editor |
-| `docs/`, `planning.md`, `todo.md` | Editor documents and older plans, kept for reference |
+| `docs/` | Editor documents. Finished plans and reports from February 2026 are in [`docs/archive/`](docs/archive/README.md). |
 
 ## Run it on your computer
 
