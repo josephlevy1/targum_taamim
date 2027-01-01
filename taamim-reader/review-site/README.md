@@ -32,7 +32,7 @@ Only Joseph's side can do this: it needs their Cloudflare account. A push or mer
 - The box "Type a mark" finds a mark by its button name, other common names and spellings, or Hebrew. The names are in `ALSO` in `public/index.html`. It only chooses a button, so it adds nothing to the format.
 - The box "Type a letter" does the same for the letter the mark is on. After a mark is typed, the cursor moves there by itself. It lists only the letters in the word, by name (`AB` in `public/index.html`), Hebrew letter or number, and stores the same `letters` value as clicking the letter.
 - `SHALSHELET`, `MERKHA_KEFULA` and `QARNEY_PARA` had no button before that time, and were recorded as `OTHER`.
-- `letters` = which letter each mark is on, by its place in the word counted from 0, joined by `+` in the same order as the marks. `?` = not sure, `-` or empty = not said. It follows the printed spelling in `words.json`, which can differ from the scribe's.
+- `letters` = which letter each mark is on, by its place in the word counted from 0, joined by `+` in the same order as the marks. `?` = not sure, `-` or empty = not said. It always follows the printed spelling (`t` in `words.json`), which can differ from the scribe's, even where the site shows corrected letters (see below).
 - Flags and comments are kept apart from answers, in the table `notes`: one row per person and word, with `flag` (possible manuscript error, 0 or 1) and `comment` (up to 100 characters). A word can have a note and no answer.
 
 ## The words
@@ -40,6 +40,18 @@ Only Joseph's side can do this: it needs their Cloudflare account. A push or mer
 - `w001`-`w200`: test words, Vat.ebr.448. `w201`-`w1000`: training words from the same pages.
 - `w1001`-`w2130`: Vat.ebr.19 (`b` is "19", `o` is the id in `../model/vatican-19/words.json`). Those with `s`: 1 are test words.
 - Keep test words, and the pages they are on, out of all training.
+
+### Where the scribe's letters differ
+
+The letters under a photo come from a printed Onqelos text, not from the scan. For Genesis that text was imported by the old site from Mechon Mamre, which spells Yaʻaqov with a vav (יעקוב). Vat.ebr.448 has no vav in any of the 21 places here. It also writes the divine name with three yods where the printed text has two. Such words carry extra fields:
+
+- `m`: the letters to show, as in the manuscript. Without it, `t` is shown.
+- `i`: for each letter of `m`, its place in `t`. Left out when the places simply count up from 0.
+- `ab`: the letters actually written, when the scribe shortened the word. The site then shows the full word with a note.
+
+**Never change `t`, and never renumber**, because saved answers, `key.json` and the model scripts depend on it. An answer that put a mark on the removed vav is kept, and still shows as the vav.
+
+Checked by eye against the scans on 2026-12-31: every Yaʻaqov and divine name, and every word of three or more printed letters for shortening. Other spelling differences, such as a yod or vav the scribe added, were seen but are not recorded yet. In Vat.ebr.19 the divine name is two yods with a curled stroke above, so it stays as two. `w234` is boxed on the end of the word before, because the scribe left the divine name out there.
 
 ## Word order
 
