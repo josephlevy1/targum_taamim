@@ -80,7 +80,7 @@ async function results(){
   const X=Object.fromEntries(all.map(w=>[w.id,w]));$('diff').replaceChildren(...bad.slice(0,60).map(x=>{const w=X[x.i],e=document.createElement('div'),i=el('i',null,e);pic(i,w);el('div',`${w.v}. ${x.n} of ${x.of} said ${say(x.v?x.v.split('+'):[])}. Model: ${mod(k[x.i])}.`,e);return e}));
 }
 async function shownotes(){const o=$('notes');let L;try{const r=await fetch('api/sheets');if(!r.ok)throw 0;L=(await r.json()).notes}catch(e){o.textContent='These could not be loaded. Reload to try again.';return}
-  L=L.filter(n=>n.flag||n.comment);if(!L.length)return;const X=Object.fromEntries(all.map(w=>[w.id,w]));o.className='on';o.replaceChildren(...L.map(n=>{const w=X[n.word],e=document.createElement('div');pic(el('i',null,e),w);if(n.flag)el('b','Possible manuscript error',e);if(n.comment)el('p',n.comment,e);el('p',`${n.name}, ${w.v}, ${w.t} (${bk(w).name} image ${w.p})`,e).className='note';return e}))}
+  L=L.filter(n=>n.flag||n.comment);if(!L.length)return;const X=Object.fromEntries(all.map(w=>[w.id,w]));o.className='on';o.replaceChildren(...L.map(n=>{const w=X[n.word],e=document.createElement('div');pic(el('i',null,e),w);if(n.flag)el('b','Possible manuscript error',e);if(n.comment)el('p',n.comment,e);el('p',`${n.name}, ${w.v}, ${w.m||w.t} (${bk(w).name} image ${w.p})`,e).className='note';return e}))}
 $('see').onclick=()=>{try{localStorage.setItem('marks-results-seen','1')}catch(e){}$('see').textContent='Refresh results';results()};
 (async()=>{try{SRC=await(await fetch('words.json')).json();all=SRC.words;ids=new Set(all.map(w=>w.id));$('inv').value=location.origin+'/';shownotes()}catch(e){$('sum').textContent='The page could not be loaded. Reload to try again.'}})();
 }</script></body></html>

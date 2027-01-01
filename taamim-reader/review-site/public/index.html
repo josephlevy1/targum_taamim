@@ -29,6 +29,7 @@ button:hover{border-color:var(--ink)}button:disabled{opacity:.45;cursor:default}
 #stage #word button[aria-pressed=true]{background:#e9a48d;color:#24160d;border-color:#e9a48d;opacity:1}
 #stage.ask #word button,#stage.ask #unsure{border-color:#e9a48d}
 #ask{text-align:center;margin:0 auto 4px;min-height:23px;font-weight:600}
+#abbr{text-align:center;font-size:14px;color:#e6d5c6;margin:2px auto 0;max-width:none}#abbr bdi{font:500 17px/1.2 "Noto Serif Hebrew",serif}
 #ref{text-align:center;font-size:12.5px;color:#d9c4b2;margin:4px auto 0;max-width:none}
 .head{display:flex;flex-wrap:wrap;gap:0 18px;align-items:center;justify-content:space-between}.head h2{margin:0}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(122px,31%),1fr));gap:6px;margin-top:6px}
@@ -52,9 +53,9 @@ input[type=text]{font:inherit;color:inherit;background:var(--bg);border:1px soli
 #later{max-width:min(440px,calc(100vw - 32px));border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);padding:18px}
 @media(min-width:900px){
 .on{height:100dvh;min-height:560px;display:grid;grid-template:auto auto 1fr/minmax(0,1fr) minmax(0,1fr)}
-.on #pic{width:min(100%,900px,calc((100dvh - 400px)*var(--ar,2.4)))}.on header{grid-column:1/3}.on #stage{position:static;padding-top:8px}.on #nav{grid-area:3/1}.on main{grid-area:2/2/4/3;overflow-y:auto;padding-block:14px}
+.on #pic{width:min(100%,900px,calc((100dvh - var(--rest,400px))*var(--ar,2.4)))}.on #pic:has(~ #abbr:not([hidden])){--rest:424px}.on header{grid-column:1/3}.on #stage{position:static;padding-top:8px}.on #nav{grid-area:3/1}.on main{grid-area:2/2/4/3;overflow-y:auto;padding-block:14px}
 .on main>*{max-width:760px}}
-@media(max-width:899px){#find{flex:1 0 100%}.typing #stage :is(.zoom,.word,#ask,#ref),.typing .head{display:none}.on h1{font-size:16px}.grid small{display:none}.grid span{flex-basis:18px}.grid button{gap:5px;padding-inline:6px}#ref{font-size:11px}#nav .nb{flex-wrap:wrap}#nav .nb button,#nav .cm{flex:1 1 100%}main{padding-top:10px}.zoom{min-height:34px}#ask{margin:0 auto 2px}}
+@media(max-width:899px){#find{flex:1 0 100%}.typing #stage :is(.zoom,.word,#ask,#abbr,#ref),.typing .head{display:none}.on h1{font-size:16px}.grid small{display:none}.grid span{flex-basis:18px}.grid button{gap:5px;padding-inline:6px}#ref{font-size:11px}#nav .nb{flex-wrap:wrap}#nav .nb button,#nav .cm{flex:1 1 100%}main{padding-top:10px}.zoom{min-height:34px}#ask{margin:0 auto 2px}}
 </style></head><body><div id="app">
 <header><h1>Aramaic marks check</h1><span id="save" role="status"></span><span id="count"></span><button id="more" type="button" popovertarget="later" hidden>Continue later</button><div class="bar"><i id="fill"></i></div></header>
 <section id="stage" aria-label="The word" hidden>
@@ -62,6 +63,7 @@ input[type=text]{font:inherit;color:inherit;background:var(--bg);border:1px soli
 <label class="zoom"><span>This word</span><input type="range" id="zoom" min="0" max="100" value="0" aria-label="How much of the page to show"><span>More of the page</span></label>
 <p id="ask" role="status"></p>
 <div class="word"><bdi id="word" lang="arc"></bdi><button id="unsure" type="button">Not sure</button></div>
+<p id="abbr" hidden>The scribe shortened this word to <bdi lang="arc"></bdi></p>
 <p id="ref"></p></section>
 <main>
 <form id="who" class="panel"><h2>Help read the cantillation marks in an old Targum manuscript</h2>
@@ -106,7 +108,10 @@ async function flush(){
 // l: the letter each mark sits on, by its place in the word from 0, in the same order as the marks. ? = not sure, - = not said yet.
 function put(v,l){const w=W[at];if(l&&/[^-+]/.test(l))S.l[w.id]=l;else delete S.l[w.id];if(v)S.a[w.id]=v+(peeked()||((S.a[w.id]||'').endsWith('*')?'*':''));else delete S.a[w.id];S.p[w.id]=1;local();draw();flush()}
 $('marks').innerHTML=M.map(m=>`<button type="button" data-m="${m[0]}" aria-pressed="false"><span aria-hidden="true">${m[2]?'ב'+m[2]:'?'}</span>${m[1]}${m[3]?`<small>${m[3]}</small>`:''}</button>`).join('');
-let SRC={};const bk=w=>w.b?SRC.books[w.b]:SRC;const url=w=>`${bk(w).base}${bk(w).pages[w.p]}/${w.g}/640,/0/default.jpg`;
+let SRC={};const bk=w=>w.b?SRC.books[w.b]:SRC;// t is the printed spelling, and answers store a letter by its place in t. Where the scribe wrote it differently, m has the scribe's letters,
+// i the place in t that each one keeps (left out when they simply count up from 0), and ab what is written of a shortened word.
+const glyphs=w=>[...(w.m||w.t)].map((c,k)=>({c,i:(w.i?w.i[k]:k)+''})),glyph=(w,x)=>glyphs(w).find(o=>o.i===x)?.c||[...w.t][x];
+const url=w=>`${bk(w).base}${bk(w).pages[w.p]}/${w.g}/640,/0/default.jpg`;
 // The slider widens the view from the word's own crop to about 3.6 times as much of the page around it.
 const box=w=>w.g.split(',').map(Number);
 function wideBox(w){const[x,y,a,b]=box(w),[pw,ph]=bk(w).sizes[w.p],k=Math.min(3.6,pw/a,ph/b),W=Math.round(a*k),H=Math.round(b*k),c=(v,m)=>Math.round(Math.max(0,Math.min(m,v)));return[c(x+a/2-W/2,pw-W),c(y+b/2-H/2,ph-H),W,H]}
@@ -159,14 +164,15 @@ function state(s){const w=W[at];asking=false;if(S.a[w.id]&&bare(S.a[w.id])===ST[
 function draw(){
   if(!begun||!W.length)return;const w=W[at],v=S.a[w.id],n=answered(),goal=n<TEST?TEST:W.length;
   $('count').textContent=n>=TEST&&n<W.length?`${n} answered. Every one still helps.`:`${n} of ${goal} answered`;$('fill').style.width=n/goal*100+'%';
-  const im=$('img');if(im.dataset.w!==w.id){im.dataset.w=w.id;im.src=url(w);im.alt='Photo of the word '+w.t+' in the manuscript'}view();
-  const L=lets(w);$('word').replaceChildren(...[...w.t].map((x,i)=>{const b=document.createElement('button');b.type='button';b.textContent=x;b.disabled=!L.length;b.setAttribute('aria-pressed',L.includes(i+''));b.setAttribute('aria-label',`Letter ${i+1}, ${x}`);if(asking&&i<9){const s=document.createElement('small');s.textContent=i+1;b.append(s)}b.onclick=()=>letter(i+'');return b}));
+  const im=$('img');if(im.dataset.w!==w.id){im.dataset.w=w.id;im.src=url(w);im.alt='Photo of the word '+(w.m||w.t)+' in the manuscript'}view();
+  const L=lets(w);$('word').replaceChildren(...glyphs(w).map(({c:x,i},k)=>{const b=document.createElement('button');b.type='button';b.textContent=x;b.disabled=!L.length;b.setAttribute('aria-pressed',L.includes(i));b.setAttribute('aria-label',`Letter ${k+1}, ${x}`);if(asking&&k<9){const s=document.createElement('small');s.textContent=k+1;b.append(s)}b.onclick=()=>letter(i);return b}));
   $('unsure').disabled=!L.length;$('unsure').setAttribute('aria-pressed',L.includes('?'));$('stage').classList.toggle('ask',asking);
   const mk=v&&judged(v)?marks(v):[];$('ask').textContent=asking?`Which letter is the ${mk[L.indexOf('-')]==='OTHER'||mk[L.indexOf('-')]==='MERKHA'?'mark':nm[mk[L.indexOf('-')]].toLowerCase()} on?`:$('two').checked&&L.length===1?'Now choose the second mark':'';
+  $('abbr').hidden=!w.ab;if(w.ab)$('abbr').querySelector('bdi').textContent=w.ab+'׳';
   $('ref').textContent=`${w.v}, ${bk(w).name} image ${w.p}. Photo © Biblioteca Apostolica Vaticana`;
   const c=v&&judged(v)?marks(v):[];document.querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-pressed',joint(c).includes(b.dataset.m)));
   for(const s in ST)$(s).setAttribute('aria-pressed',!!v&&bare(v)===ST[s]);
-  $('prev').disabled=at===0;$('next').disabled=at===W.length-1;const a=v?'Your answer: '+txt(v)+(L.some(x=>x>='0'&&x<='9')?', on '+L.map(x=>x==='?'||x==='-'?'?':[...w.t][x]).join(' and '):'')+'.':'';$('hint').textContent=a;
+  $('prev').disabled=at===0;$('next').disabled=at===W.length-1;const a=v?'Your answer: '+txt(v)+(L.some(x=>x>='0'&&x<='9')?', on '+L.map(x=>x==='?'||x==='-'?'?':glyph(w,x)).join(' and '):'')+'.':'';$('hint').textContent=a;
   notes();status();
 }
 $('marks').onclick=e=>{const b=e.target.closest('[data-m]');byType=false;if(b)pick(b.dataset.m)};
@@ -207,7 +213,7 @@ $('flag').onclick=flagIt;$('comment').oninput=()=>{typed=W[at];$('left').textCon
 $('unsure').onclick=()=>letter('?');$('zoom').oninput=view;$('two').onchange=draw;
 $('prev').onclick=()=>go(at-1);$('next').onclick=()=>go(at+1);$('skip').onclick=nextOpen;
 addEventListener('keydown',e=>{if(!begun||$('work').hidden||e.metaKey||e.ctrlKey||e.altKey||e.target.closest('input[type=text],input[type=range]'))return;if(e.key==='/'){$('q').focus();return e.preventDefault()}const k=e.key.toUpperCase(),m=M.find(x=>x[3]&&x[3]===(k==='7'?'6':k));
-  if(asking&&k>='1'&&k<='9'){if(+k<=[...W[at].t].length)letter(+k-1+'')}else if(asking&&(k==='0'||k==='?'))letter('?');else if(m){byType=false;pick(m[0])}else if(k==='0')state('none');else if(k==='U')state('unclear');else if(k==='W')state('crop');else if(k==='E')flagIt();else if(k==='ARROWLEFT')go(at-1);else if(k==='ARROWRIGHT')go(at+1);else return;e.preventDefault()});
+  if(asking&&k>='1'&&k<='9'){const g=glyphs(W[at])[k-1];if(g)letter(g.i)}else if(asking&&(k==='0'||k==='?'))letter('?');else if(m){byType=false;pick(m[0])}else if(k==='0')state('none');else if(k==='U')state('unclear');else if(k==='W')state('crop');else if(k==='E')flagIt();else if(k==='ARROWLEFT')go(at-1);else if(k==='ARROWRIGHT')go(at+1);else return;e.preventDefault()});
 function begin(){if(begun||!ready0||!S.name)return;begun=true;local();$('who').hidden=true;$('work').hidden=$('stage').hidden=$('nav').hidden=$('more').hidden=false;$('app').className='on';order();go(place());flush()}
 $('who').onsubmit=e=>{e.preventDefault();const n=$('name').value.trim();if(!n)return;S.name=n;$('begin').textContent='Loading words';begin()};
 $('mine').onclick=async()=>{const l=location.origin+location.pathname+'#'+S.rid;try{await navigator.clipboard.writeText(l);$('copied').textContent='Copied. Open it on the other device.'}catch(e){const c=$('link');c.hidden=false;c.value=l;c.select();$('copied').textContent='Copy the link below.'}};
