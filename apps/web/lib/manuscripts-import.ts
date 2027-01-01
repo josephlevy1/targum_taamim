@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 import type { TargumRepository, WitnessRecord } from "@targum/storage";
-import { readBookSources, type BookSourceRow } from "./book-sources";
+import { isHebrewBooksLink, readBookSources, type BookSourceRow } from "./book-sources";
 
 export const VATICAN_VETUS_WITNESS_ID = "vatican_vetus_p1";
 export const VATICAN_EBR19_WITNESS_ID = "vatican_ebr19_p2";
@@ -34,7 +34,7 @@ export function witnessIdForSource(source: BookSourceRow): string {
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "_")
     .replace(/^_+|_+$/g, "");
-  return `hebrewbooks_${slug || source.priority}`;
+  return isHebrewBooksLink(source.link) ? `hebrewbooks_${slug || source.priority}` : slug || `source_${source.priority}`;
 }
 
 export function authorityWeightForPriority(priority: number): number {
@@ -45,7 +45,7 @@ export function authorityWeightForPriority(priority: number): number {
 
 export function loadPriorityWitnessDefinitions(): PriorityWitnessDefinition[] {
   return readBookSources()
-    .filter((source) => Number.isInteger(source.priority) && source.priority >= 1 && source.priority <= 12)
+    .filter((source) => Number.isInteger(source.priority) && source.priority >= 1)
     .sort((a, b) => a.priority - b.priority)
     .map((source) => ({
       id: witnessIdForSource(source),

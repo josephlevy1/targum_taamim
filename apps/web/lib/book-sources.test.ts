@@ -21,7 +21,13 @@ describe("book source priority list", () => {
       const sources = readBookSources();
       expect(sources.length).toBeGreaterThan(0);
       expect(sources[0].priority).toBe(1);
-      expect(sources.at(-1)?.priority).toBe(12);
+      expect(sources.map((source) => source.priority)).toEqual(Array.from({ length: 15 }, (_, i) => i + 1));
+      expect(sources.slice(12).map((source) => source.referenceName)).toEqual([
+        "Vat.ebr.14",
+        "Paris Hebreu 75",
+        "Berlin Rosel Bible",
+      ]);
+      expect(sources[13].year).toBeNull();
     } finally {
       process.chdir(cwd);
       fs.rmSync(tempDir, { recursive: true, force: true });
