@@ -638,6 +638,7 @@ async function main() {
             `- ${w.witnessId}: ocr_mean_conf=${w.ocrMeanConfidence.toFixed(3)}, ocr_coverage=${w.ocrCoverageEstimate.toFixed(3)}, split_partial_rate=${(w.splitPartialRate * 100).toFixed(1)}%, remap_ambiguous_rate=${(w.remapAmbiguousRate * 100).toFixed(1)}%, blocked=${w.blocked ? "yes" : "no"}`,
         )
         .join("\n")}\n\n## Threshold Notes\n- OCR failure stop threshold: 15%\n- Split partial stop threshold: 30%\n- Remap ambiguous review threshold: 25%\n`;
+      ensureDir(path.dirname(docsRunPath));
       fs.writeFileSync(docsRunPath, calibrationMd, "utf8");
 
       stageDone("stage_f_finalize", { summaryMdPath, docsRunPath });
