@@ -12,6 +12,7 @@ answers*.json*
 review*.json
 hint448.json
 hint19.json
+flagged*.json
 tokens.json
 last-run.json
 .dev.vars

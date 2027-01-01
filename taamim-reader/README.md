@@ -79,6 +79,8 @@ Joseph's experts:
 - The mark follows the **Aramaic** stress, which often differs from the Hebrew.
 - There is no known fixed rule for a Hebrew word that becomes several Aramaic ones. Look at what manuscripts do consistently.
 
+A mark belongs to the letter that opens its syllable, but the ink often drifts left, towards the next letter. A few marks are always at the edge of the word instead. The rules and figures are in `model/aramaic-rules/`.
+
 Counted in Vat.ebr.448 from the model's readings, **not checked by an expert**:
 
 - Hebrew and Aramaic words that look alike carry the same mark in 95% of 1,682 clear pairs. In about 1 in 5 of those, it is on a different letter.
@@ -133,6 +135,7 @@ In the review data, `MERKHA` means "merkha, meteg or silluq, not told apart", an
 | `taamim-reader/model/vatican-19/` | Finding Targum words in Vat.ebr.19 |
 | `taamim-reader/model/targum-patterns/` | The counts of how Targum marks relate to the Hebrew ones |
 | `taamim-reader/model/hebrew-hint/` | The step that uses the Hebrew verse to help with unclear Targum marks |
+| `taamim-reader/model/aramaic-rules/` | **Which letter a mark belongs to:** the rules of Aramaic syllables and stress, and a check that lists words where the ink and the grammar disagree |
 | `taamim-reader/model/aramaic-accuracy/` | The script that compares the model with reviewers' answers, and reviewers with each other |
 | `taamim-reader/model/mac-mini/` | **Newest training runs**, with the best weights (`taam448/bm_mwide.pt`, 94.6%), all results, and the Leningrad Codex scripts. Weights trained on Leningrad photos are left out, because the rights to those photos aren't settled. |
 | `apps/`, `packages/`, `config/` | The original Taam.im editor. See the repo's main `README.md`. |
