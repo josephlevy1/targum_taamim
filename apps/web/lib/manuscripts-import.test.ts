@@ -39,6 +39,19 @@ describe("manuscripts import mapping", () => {
     expect(witnessId).toBe("hebrewbooks_45803");
   });
 
+  it("does not label manuscripts from other libraries as hebrewbooks", () => {
+    const source = { fileName: "NA", location: "", year: null };
+    expect(
+      witnessIdForSource({ ...source, referenceName: "Vat.ebr.14", link: "https://digi.vatlib.it/view/MSS_Vat.ebr.14", priority: 13 }),
+    ).toBe("vat_ebr_14");
+    expect(
+      witnessIdForSource({ ...source, referenceName: "Paris Hebreu 75", link: "https://gallica.bnf.fr/ark:/12148/btv1b9002990f", priority: 14 }),
+    ).toBe("paris_hebreu_75");
+    expect(
+      witnessIdForSource({ ...source, referenceName: "Some print", link: "https://www.hebrewbooks.org/1", priority: 16 }),
+    ).toBe("hebrewbooks_some_print");
+  });
+
   it("derives descending authority weights by priority", () => {
     expect(authorityWeightForPriority(1)).toBe(1);
     expect(authorityWeightForPriority(2)).toBe(0.95);

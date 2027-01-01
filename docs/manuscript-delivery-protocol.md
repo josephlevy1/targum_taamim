@@ -31,6 +31,12 @@
 11. Amsterdam 42735 (priority 11)
 12. Amsterdam 42071 (priority 12)
 
+Added later, after the gated twelve:
+
+13. Vat.ebr.14 (priority 13)
+14. Paris Hebreu 75 (priority 14)
+15. Berlin Rosel Bible (priority 15)
+
 ## Acceptance policy
 - For `#7`-`#19`: validate in strict priority order `P1` -> `P12`.
 - For `#20`-`#31`: prove with `P1`-`P2`, then expand sequentially.
